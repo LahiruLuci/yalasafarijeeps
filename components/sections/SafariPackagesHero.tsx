@@ -44,11 +44,9 @@ export default function SafariPackagesHero() {
 
         {/* Giant Headline */}
         <div className="mb-8 overflow-hidden">
-          <h1 className="text-6xl md:text-7xl lg:text-[8rem] font-black text-white leading-[0.92] tracking-tighter">
-            Safari
-          </h1>
-          <h1 className="text-6xl md:text-7xl lg:text-[8rem] font-black leading-[0.92] tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-sunset-gold via-warm-sand to-sunset-gold">
-            Packages
+          <h1 className="text-6xl md:text-7xl lg:text-[8rem] font-black leading-[0.92] tracking-tighter text-white">
+            <span className="block">Yala Safari</span>
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-sunset-gold via-warm-sand to-sunset-gold">Packages</span>
           </h1>
         </div>
 

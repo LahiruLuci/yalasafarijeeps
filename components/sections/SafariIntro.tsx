@@ -134,7 +134,7 @@ export default function SafariIntro() {
             <div className="max-w-xl">
               <span className="text-sunset-gold font-bold text-xs tracking-[0.3em] uppercase block mb-3">Sri Lanka's Crown Jewel</span>
               <p className="text-xl md:text-3xl font-extrabold text-white leading-tight">
-                One of Sri Lanka's most iconic national parks & a global leopard sanctuary — all in one extraordinary destination.
+                One of Sri Lanka's most celebrated wildlife destinations — all in one extraordinary destination.
               </p>
             </div>
           </div>

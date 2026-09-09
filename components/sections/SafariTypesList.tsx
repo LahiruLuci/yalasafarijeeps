@@ -12,7 +12,7 @@ const safariTypes = [
     title: "Morning Safari",
     subtitle: "Sunrise Expedition",
     time: "5:30 AM – 10:30 AM",
-    duration: "4-5 Hours",
+    duration: "5 Hours",
     image: "/images/morning-safari-yala-national-park.jpg",
     href: "/safari/morning",
     accentColor: "bg-[#D07A3F]",
@@ -81,7 +81,7 @@ export default function SafariTypesList() {
             </h2>
           </div>
           <p className="text-lg text-warm-sand/60 font-medium max-w-sm md:text-right">
-            Three distinct time-windows. Three unique jungle moods. One extraordinary destination.
+            Three ways to experience Yala. One extraordinary destination.
           </p>
         </div>
 

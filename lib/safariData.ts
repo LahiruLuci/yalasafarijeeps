@@ -21,7 +21,7 @@ export const safariPackages: SafariPackage[] = [
     longDescription: "Our Morning Safari is designed for those who want to experience the park at its most active. Starting before sunrise, we position ourselves to witness the awakening of the wild. Morning safaris can offer good opportunities for wildlife viewing, including possible leopard sightings, while temperatures are cooler.",
     image: "/images/yala-national-park/yala-national-park-sri-lanka-image1.jpg",
     heroImage: "/images/yala-national-park/yala-national-park-sri-lanka-image2.jpg",
-    duration: "4-5 Hours",
+    duration: "5 Hours",
     time: "5:30 AM – 10:30 AM",
     highlights: [
       "Sunrise wildlife photography",
