@@ -64,7 +64,9 @@ export default function SafariGallery({ safari }: { safari: SafariPackage }) {
             </h2>
           </div>
           <p className="text-warm-sand/50 font-medium max-w-xs md:text-right text-base leading-relaxed">
-            Authentic moments captured during real {safari.title} expeditions at Yala.
+            {safari.slug === 'morning' && 'Scenes inspired by the landscapes and wildlife visitors may experience during a morning safari in Yala.'}
+            {safari.slug === 'evening' && 'Scenes inspired by the landscapes and wildlife visitors may experience during an evening safari in Yala.'}
+            {safari.slug === 'tailor-made' && 'Scenes inspired by the landscapes and wildlife visitors may experience during a tailor-made safari in Yala.'}
           </p>
         </div>
 

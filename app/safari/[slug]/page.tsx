@@ -17,16 +17,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!safari) return {};
 
   const titleMap: Record<string, string> = {
-    'morning': 'Morning Yala Safari Jeep Tour',
-    'evening': 'Evening Yala Safari Jeep Tour',
-    'tailor-made': 'Tailor-Made Yala Safari | Private Yala Safari Experience'
+    'morning': 'Morning Yala Safari Jeep Tour | Yala Safari Jeeps',
+    'evening': 'Evening Yala Safari Jeep Tour | Yala Safari Jeeps',
+    'tailor-made': 'Tailor-Made Yala Safari | Private Safari Experience'
+  };
+
+  const metaDescriptionMap: Record<string, string> = {
+    'morning': 'Book a 5-hour Morning Yala Safari from 5:30 AM to 10:30 AM with a private 4x4 jeep, local pickup support and wildlife viewing in Yala National Park.',
+    'evening': 'Explore Yala National Park from 2:30 PM to 6:00 PM on a private Evening Yala Safari, with golden-hour wildlife viewing and local pickup support.',
+    'tailor-made': 'Plan a Tailor-Made Yala Safari around your schedule, group and wildlife interests with a private 4x4 jeep and flexible safari planning.'
   };
 
   const seoTitle = titleMap[slug] || safari.title;
+  const metaDescription = metaDescriptionMap[slug] || safari.description;
 
   return {
     title: seoTitle,
-    description: safari.description,
+    description: metaDescription,
     alternates: {
       canonical: `https://yalasafarijeeps.com/safari/${slug}`,
     },

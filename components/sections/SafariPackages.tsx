@@ -47,7 +47,7 @@ export default function SafariPackages() {
             Signature Safari Packages
           </h2>
           <p className="text-lg text-safari-brown/80 font-medium leading-relaxed">
-            Experience the thrill of the wild with our expertly guided tours. Whether you seek the break of dawn, the golden hour, or a fully tailor-made journey.
+            Your local Yala safari jeep service, arranging private safaris in Yala National Park. Choose morning or evening departures, or let us design a tailor-made safari around your schedule — with local pickup and direct booking support.
           </p>
         </div>
 

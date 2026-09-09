@@ -34,12 +34,18 @@ export default function SafariDetailHero({ safari }: { safari: SafariPackage }) 
           </div>
 
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black text-white leading-[0.9] mb-8 tracking-tighter animate-fadeInUp delay-100">
-            {safari.title} <br/>
-            <span className="text-sunset-gold italic font-serif font-light text-4xl md:text-6xl lg:text-7xl block mt-4">Expedition</span>
+            {safari.slug === 'tailor-made' ? safari.title : (
+              <>
+                {safari.title.replace('Safari', 'Yala Safari')} <br/>
+                <span className="text-sunset-gold italic font-serif font-light text-4xl md:text-6xl lg:text-7xl block mt-4">Jeep Tour</span>
+              </>
+            )}
           </h1>
 
           <p className="text-xl md:text-2xl text-warm-sand/90 font-medium max-w-2xl mb-12 leading-relaxed animate-fadeInUp delay-200">
-            {safari.subtitle} across the legendary Block I and II of Yala National Park.
+            {safari.slug === 'morning' && 'Experience the cooler early hours of Yala National Park on a private morning safari jeep tour designed for wildlife viewing and photography.'}
+            {safari.slug === 'evening' && 'Explore Yala National Park during the cooler afternoon and golden-hour period on a private evening safari jeep tour.'}
+            {safari.slug === 'tailor-made' && 'Plan a private Yala safari around your travel schedule, wildlife interests and photography preferences.'}
           </p>
 
           {/* Quick Specs Bar */}

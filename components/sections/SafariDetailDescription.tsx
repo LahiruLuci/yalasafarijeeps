@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SafariPackage } from "@/lib/safariData";
 
-const timelineSteps = [
+const defaultTimelineSteps = [
   {
     step: "01",
     title: "Hotel Pickup",
@@ -27,7 +27,31 @@ const timelineSteps = [
   },
 ];
 
+const tailorMadeTimelineSteps = [
+  {
+    step: "01",
+    title: "Share Your Plans",
+    desc: "Tell us your preferred date, available time, group size and interests.",
+  },
+  {
+    step: "02",
+    title: "Confirm the Safari Plan",
+    desc: "We help shape a suitable safari plan based on your preferences and current operating conditions.",
+  },
+  {
+    step: "03",
+    title: "Confirm Pickup & Entry Arrangements",
+    desc: "Pickup, entry arrangements and final inclusions are confirmed before booking.",
+  },
+  {
+    step: "04",
+    title: "Experience Yala",
+    desc: "Your driver plans the route according to park conditions, wildlife activity and the confirmed safari arrangement.",
+  },
+];
+
 export default function SafariDetailDescription({ safari }: { safari: SafariPackage }) {
+  const timelineSteps = safari.slug === 'tailor-made' ? tailorMadeTimelineSteps : defaultTimelineSteps;
   return (
     <section className="bg-white py-24 md:py-40 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
@@ -63,16 +87,12 @@ export default function SafariDetailDescription({ safari }: { safari: SafariPack
             {/* Stat pills */}
             <div className="flex flex-wrap gap-4 mt-4">
               <div className="flex flex-col items-center px-7 py-4 rounded-2xl bg-warm-sand/60 border border-warm-sand">
-                <span className="text-3xl font-black text-deep-charcoal">{safari.duration}</span>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-safari-brown/60 mt-1">Duration</span>
-              </div>
-              <div className="flex flex-col items-center px-7 py-4 rounded-2xl bg-warm-sand/60 border border-warm-sand">
                 <span className="text-3xl font-black text-deep-charcoal">4x4</span>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-safari-brown/60 mt-1">Premium Jeep</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-safari-brown/60 mt-1">Private Safari Jeep</span>
               </div>
               <div className="flex flex-col items-center px-7 py-4 rounded-2xl bg-warm-sand/60 border border-warm-sand">
-                <span className="text-3xl font-black text-deep-charcoal">24/7</span>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-safari-brown/60 mt-1">Support</span>
+                <span className="text-3xl font-black text-deep-charcoal">Direct</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-safari-brown/60 mt-1">Booking Support</span>
               </div>
             </div>
           </div>
@@ -203,17 +223,19 @@ export default function SafariDetailDescription({ safari }: { safari: SafariPack
             href="/booking"
             className="inline-flex items-center gap-3 px-10 py-5 bg-sunset-gold text-deep-charcoal font-black text-sm tracking-widest uppercase rounded-full shadow-xl hover:shadow-[0_0_50px_rgba(208,122,63,0.5)] transition-all duration-300 transform hover:-translate-y-1"
           >
-            Book This Safari
+            {safari.slug === 'tailor-made' ? 'Plan My Safari' : `Book ${safari.title}`}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12H19M19 12L12 5M19 12L12 19" />
             </svg>
           </Link>
-          <Link
-            href="/safari"
+          <a
+            href="https://wa.me/61416482262"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-10 py-5 bg-white border-2 border-deep-charcoal/20 text-deep-charcoal font-bold text-sm tracking-widest uppercase rounded-full hover:border-sunset-gold hover:text-sunset-gold transition-all duration-300"
           >
-            View All Packages
-          </Link>
+            Ask on WhatsApp
+          </a>
         </div>
 
       </div>

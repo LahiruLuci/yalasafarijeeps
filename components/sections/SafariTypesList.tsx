@@ -17,7 +17,7 @@ const safariTypes = [
     href: "/safari/morning",
     accentColor: "bg-[#D07A3F]",
     description:
-      "Begin your journey before sunrise while stars fade over the horizon. The morning hours offer excellent opportunities for wildlife viewing, with cooler temperatures increasing the chance for potential leopard sightings. You'll also witness a jaw-dropping Yala dawn that no photograph can ever fully capture.",
+      "Start early with a private morning Yala safari jeep experience during the cooler hours of the day, with opportunities for wildlife viewing, birdwatching and sunrise photography.",
     included: ["Private 4x4 Safari Jeep", "Experienced Driver/Guide", "Local Pickup & Drop-off", "Bottled Water", "Park Entry Assistance"],
     bgGradient: "from-[#D07A3F]/80",
   },
@@ -33,7 +33,7 @@ const safariTypes = [
     href: "/safari/evening",
     accentColor: "bg-olive-green",
     description:
-      "As the afternoon sun softens, prey animals emerge from the shade and predators often become more active. The golden hour light transforms Yala into a palette of amber and ochre, creating a dramatic cinematic experience unlike any morning drive.",
+      "Explore Yala during the cooler afternoon and golden-hour period on a private evening safari, with opportunities for wildlife observation and photography before the park closes.",
     included: ["Private 4x4 Safari Jeep", "Experienced Driver/Guide", "Local Pickup & Drop-off", "Bottled Water", "Park Entry Assistance"],
     bgGradient: "from-olive-green/80",
   },
@@ -49,7 +49,7 @@ const safariTypes = [
     href: "/safari/tailor-made",
     accentColor: "bg-safari-brown",
     description:
-      "Create a private safari experience centered around your interests and schedule. From wildlife viewing preferences to custom pickups, we'll design a personalized plan. (Subject to park regulations and operations).",
+      "Create a personalized Yala safari around your travel plans, interests and preferred schedule, subject to park regulations, operating conditions and availability.",
     included: ["Personalized Safari Planning", "Private 4x4 Safari Jeep", "Driver/Guide", "Flexible Pickup Arrangement", "Confirmed Inclusions Before Booking"],
     bgGradient: "from-safari-brown/80",
   },

@@ -4,7 +4,7 @@ import SafariTypesList from "@/components/sections/SafariTypesList";
 
 export const metadata = {
   title: "Yala Safari Packages",
-  description: "Compare morning, evening, and tailor-made custom Yala safari jeep packages. Private 4x4 safaris with hotel pickup, local expert guides, and WhatsApp confirmation.",
+  description: "Compare Morning, Evening and Tailor-Made Yala safari options with private jeep arrangements, local pickup support and direct booking for Yala National Park.",
   alternates: {
     canonical: "https://yalasafarijeeps.com/safari",
   },

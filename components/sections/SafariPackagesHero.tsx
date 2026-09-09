@@ -52,7 +52,7 @@ export default function SafariPackagesHero() {
 
         {/* Subtext */}
         <p className="text-xl md:text-2xl text-warm-sand/80 font-medium max-w-xl leading-relaxed border-l-2 border-sunset-gold/40 pl-6">
-          From fleeting golden-hour encounters to immersive multi-day expeditions—choose your own path into one of the world's most biodiverse national parks.
+          Choose the Yala safari experience that fits your journey. Our private Yala safari jeep options include a 5-hour Morning Safari, a 3.5-hour Evening Safari and a flexible Tailor-Made Yala Safari, with direct booking support and local pickup arrangements around the Yala area.
         </p>
       </div>
 
