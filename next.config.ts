@@ -64,6 +64,11 @@ const nextConfig: NextConfig = {
         destination: '/safari/tailor-made',
         permanent: true,
       },
+      {
+        source: '/evening-safari-yala-national-park.html',
+        destination: '/safari/evening',
+        permanent: true,
+      },
     ];
   },
 };
