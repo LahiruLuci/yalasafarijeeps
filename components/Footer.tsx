@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import brandLogo from "@/public/images/logo-new.webp";
 
 import { siteConfig } from "@/lib/siteConfig";
 
@@ -29,7 +30,7 @@ export default function Footer() {
               <div className="flex items-center">
                 <div className="relative w-28 h-28">
                   <Image
-                    src="/images/logo-new.webp"
+                    src={brandLogo}
                     alt="Yala Safari Jeeps Logo"
                     fill
                     sizes="(max-width: 768px) 208px, 208px"
@@ -63,7 +64,8 @@ export default function Footer() {
                 { name: 'About Us', href: '/about' },
                 { name: 'Safari Packages', href: '/safari' },
                 { name: 'Places to Stay', href: '/stay' },
-                { name: 'Contact Us', href: '/contact' }
+                { name: 'Contact Us', href: '/contact' },
+                { name: 'Blog', href: '/blog' }
               ].map((link) => (
                 <li key={link.name}>
                   <Link href={link.href} className="text-warm-sand/80 hover:text-sunset-gold transition-colors flex items-center gap-2 group">

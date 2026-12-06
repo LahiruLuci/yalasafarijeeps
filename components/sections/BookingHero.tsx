@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function BookingHero() {
   return (
@@ -41,7 +42,7 @@ export default function BookingHero() {
               Start Booking
             </button>
             <a
-              href="https://wa.me/61416482262"
+              href={siteConfig.contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-5 rounded-full font-black text-sm tracking-widest uppercase hover:bg-white/20 transition-all"

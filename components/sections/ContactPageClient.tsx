@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";
+import { siteConfig } from "@/lib/siteConfig";
 
 /* ─────────────────────────────────────────────
    FAQ DATA
@@ -23,7 +24,7 @@ const faqs = [
     },
     {
         q: "Can I book through WhatsApp?",
-        a: "Yes — WhatsApp is the fastest way to reach us. Message us at +61 416 482 262 and we will reply within 2 hours.",
+        a: `Yes — WhatsApp is the fastest way to reach us. Message us at ${siteConfig.contact.phoneDisplay} and we will reply within 2 hours.`,
     },
     {
         q: "What information should I send?",
@@ -31,7 +32,7 @@ const faqs = [
     },
     {
         q: "How fast do you reply?",
-        a: "We typically reply within 2 hours via WhatsApp. For urgent inquiries, call us directly at +61 416 482 262.",
+        a: `We typically reply within 2 hours via WhatsApp. For urgent inquiries, call us directly at ${siteConfig.contact.phoneDisplay}.`,
     },
 ];
 
@@ -76,7 +77,7 @@ Pickup Location: ${formData.pickupLocation || "Not provided"}
 Message: ${formData.message}
 
 Please contact me at your earliest convenience.`;
-        return `https://wa.me/61416482262?text=${encodeURIComponent(text)}`;
+        return `${siteConfig.contact.whatsappHref}?text=${encodeURIComponent(text)}`;
     };
 
     const handleWhatsApp = () => {
@@ -135,7 +136,7 @@ Please contact me at your earliest convenience.`;
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <a
-                        href="https://wa.me/61416482262"
+                        href={siteConfig.contact.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         data-event="whatsapp_click"
@@ -343,7 +344,7 @@ export default function ContactPageClient() {
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
                         <a
-                            href="https://wa.me/61416482262"
+                            href={siteConfig.contact.whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
                             data-event="whatsapp_click"
@@ -355,7 +356,7 @@ export default function ContactPageClient() {
                             Chat on WhatsApp
                         </a>
                         <a
-                            href="tel:+61416482262"
+                            href={siteConfig.contact.phoneHref}
                             data-event="phone_click"
                             className="flex items-center justify-center gap-3 px-8 py-5 bg-white/10 border border-white/20 text-white font-black text-sm tracking-widest uppercase rounded-full hover:bg-white/20 transition-all"
                         >
@@ -375,7 +376,7 @@ export default function ContactPageClient() {
 
                         {/* WhatsApp Card */}
                         <a
-                            href="https://wa.me/61416482262"
+                            href={siteConfig.contact.whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
                             data-event="whatsapp_click"
@@ -387,7 +388,7 @@ export default function ContactPageClient() {
                                 </svg>
                             </div>
                             <span className="text-[10px] font-black uppercase tracking-widest text-safari-brown/50 mb-2">WhatsApp</span>
-                            <p className="font-black text-deep-charcoal text-lg mb-4">+61 416 482 262</p>
+                            <p className="font-black text-deep-charcoal text-lg mb-4">{siteConfig.contact.phoneDisplay}</p>
                             <span className="w-full py-3 bg-[#25D366] text-white font-black text-xs tracking-widest uppercase rounded-full group-hover:scale-105 transition-transform">
                                 Chat on WhatsApp
                             </span>
@@ -395,7 +396,7 @@ export default function ContactPageClient() {
 
                         {/* Call Card */}
                         <a
-                            href="tel:+61416482262"
+                            href={siteConfig.contact.phoneHref}
                             data-event="phone_click"
                             className="group flex flex-col items-center text-center p-8 rounded-3xl border-2 border-warm-sand/60 hover:border-sunset-gold hover:shadow-xl transition-all duration-300 bg-warm-sand/10 hover:bg-sunset-gold/5"
                         >
@@ -405,7 +406,7 @@ export default function ContactPageClient() {
                                 </svg>
                             </div>
                             <span className="text-[10px] font-black uppercase tracking-widest text-safari-brown/50 mb-2">Direct Call</span>
-                            <p className="font-black text-deep-charcoal text-lg mb-4">+61 416 482 262</p>
+                            <p className="font-black text-deep-charcoal text-lg mb-4">{siteConfig.contact.phoneDisplay}</p>
                             <span className="w-full py-3 bg-sunset-gold text-deep-charcoal font-black text-xs tracking-widest uppercase rounded-full group-hover:scale-105 transition-transform">
                                 Call Now
                             </span>
@@ -562,7 +563,7 @@ export default function ContactPageClient() {
                             Book Safari
                         </Link>
                         <a
-                            href="https://wa.me/61416482262"
+                            href={siteConfig.contact.whatsappHref}
                             target="_blank"
                             rel="noopener noreferrer"
                             data-event="whatsapp_click"

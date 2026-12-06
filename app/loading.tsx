@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import brandLogo from "@/public/images/logo-new.webp";
 
 export default function GlobalLoader() {
   return (
@@ -26,7 +27,7 @@ export default function GlobalLoader() {
           {/* The Core Logo */}
           <div className="relative w-24 h-24 md:w-32 md:h-32 p-4 animate-[heartbeat_3s_ease-in-out_infinite]">
             <Image
-              src="/images/logo-new.webp"
+              src={brandLogo}
               alt="Yala Safari Jeeps"
               fill
               sizes="(max-width: 768px) 96px, 128px"

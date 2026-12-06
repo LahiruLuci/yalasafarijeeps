@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next';
+import brandLogo from '@/public/images/logo-new.webp';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -11,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: '#D07A3F',
     icons: [
       {
-        src: '/images/logo-new.webp',
-        sizes: 'any',
+        src: brandLogo.src,
+        sizes: `${brandLogo.width}x${brandLogo.height}`,
         type: 'image/webp',
       },
     ],

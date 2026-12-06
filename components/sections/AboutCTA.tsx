@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { siteConfig } from "@/lib/siteConfig";
 
 const stats = [
   { value: "10+", label: "Years of Expertise" },
@@ -79,7 +80,7 @@ export default function AboutCTA() {
 
           {/* WhatsApp CTA */}
           <a
-            href="https://wa.me/61416482262"
+            href={siteConfig.contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-3 px-8 py-5 bg-white/10 backdrop-blur-md border border-white/20 text-white font-bold text-sm tracking-widest uppercase rounded-full hover:bg-white/20 hover:border-white/40 transition-all duration-300 transform hover:-translate-y-1"

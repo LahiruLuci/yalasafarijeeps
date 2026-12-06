@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function FinalBookingCTA() {
     return (
@@ -21,7 +22,7 @@ export default function FinalBookingCTA() {
                         Book Safari Now
                     </button>
                     <a
-                        href="https://wa.me/61416482262"
+                        href={siteConfig.contact.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full sm:w-auto px-12 py-6 border-2 border-white/20 text-white font-black text-sm tracking-[.3em] uppercase rounded-full hover:bg-white/10 transition-all flex items-center justify-center gap-3"

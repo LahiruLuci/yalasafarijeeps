@@ -7,6 +7,7 @@ type BookingFormProps = {
 };
 
 import { trackEvent } from "@/lib/analytics";
+import { siteConfig } from "@/lib/siteConfig";
 
 function BookingFormInner({ initialPackage = "" }: BookingFormProps) {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -82,7 +83,7 @@ Pickup location: ${formData.pickupLocation}
 Please send me the final price and confirm what is included, including park entrance tickets and pickup arrangements.`;
     }
 
-    return `https://wa.me/61416482262?text=${encodeURIComponent(text)}`;
+    return `${siteConfig.contact.whatsappHref}?text=${encodeURIComponent(text)}`;
   };
 
   const handleWhatsAppSubmit = () => {
@@ -342,7 +343,7 @@ Please send me the final price and confirm what is included, including park entr
         <noscript>
           <div className="mt-8 p-6 bg-red-50 text-red-800 rounded-2xl border border-red-200 font-medium text-center">
             JavaScript is disabled. For prompt booking, please contact us directly via WhatsApp:
-            <a href="https://wa.me/61416482262" className="block mt-2 font-black text-lg underline">+61 416 482 262</a>
+            <a href={siteConfig.contact.whatsappHref} className="block mt-2 font-black text-lg underline">{siteConfig.contact.phoneDisplay}</a>
             or email us at <a href="mailto:info@yalasafarijeeps.com" className="font-black underline">info@yalasafarijeeps.com</a>
           </div>
         </noscript>
@@ -399,7 +400,7 @@ export default function BookingForm({ initialPackage = "" }: BookingFormProps) {
                 <div className="flex flex-col">
                   <span className="text-[10px] font-black uppercase tracking-[0.3em] text-sunset-gold/50 mb-2">Emergency Support</span>
                   <div className="flex flex-col gap-1">
-                    <a href="tel:+61416482262" className="text-2xl font-black text-soft-beige hover:text-sunset-gold transition-colors">+61 416 482 262</a>
+                    <a href={siteConfig.contact.phoneHref} className="text-2xl font-black text-soft-beige hover:text-sunset-gold transition-colors">{siteConfig.contact.phoneDisplay}</a>
                     <a href="mailto:info@yalasafarijeeps.com" className="text-warm-sand hover:text-sunset-gold transition-colors font-bold break-all">info@yalasafarijeeps.com</a>
                   </div>
                 </div>

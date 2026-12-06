@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { siteConfig } from "@/lib/siteConfig";
 
 const experiences = [
   {
@@ -240,7 +241,7 @@ export default function WildlifeExperiences() {
                   {/* Footer CTA */}
                   <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row gap-4">
                     <a
-                      href="https://wa.me/61416482262"
+                      href={siteConfig.contact.whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-1 px-8 py-4 bg-sunset-gold text-deep-charcoal font-black text-[10px] tracking-widest uppercase rounded-xl flex items-center justify-center gap-3 hover:bg-white transition-colors"

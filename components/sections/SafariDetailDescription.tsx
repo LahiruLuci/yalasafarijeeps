@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SafariPackage } from "@/lib/safariData";
+import { siteConfig } from "@/lib/siteConfig";
 
 const defaultTimelineSteps = [
   {
@@ -229,7 +230,7 @@ export default function SafariDetailDescription({ safari }: { safari: SafariPack
             </svg>
           </Link>
           <a
-            href="https://wa.me/61416482262"
+            href={siteConfig.contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 px-10 py-5 bg-white border-2 border-deep-charcoal/20 text-deep-charcoal font-bold text-sm tracking-widest uppercase rounded-full hover:border-sunset-gold hover:text-sunset-gold transition-all duration-300"

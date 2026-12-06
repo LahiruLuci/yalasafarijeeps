@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function ContactPreview() {
   const [formData, setFormData] = useState({
@@ -202,7 +203,7 @@ export default function ContactPreview() {
                 </div>
                 <div>
                   <span className="block text-xs font-bold uppercase tracking-wider text-safari-brown/70 mb-0.5">Phone (24/7)</span>
-                  <a href="tel:+61416482262" className="block text-deep-charcoal font-bold hover:text-sunset-gold transition-colors">+61 416 482 262</a>
+                  <a href={siteConfig.contact.phoneHref} className="block text-deep-charcoal font-bold hover:text-sunset-gold transition-colors">{siteConfig.contact.phoneDisplay}</a>
                 </div>
               </div>
 

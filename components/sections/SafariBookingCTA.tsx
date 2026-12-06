@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SafariPackage } from "@/lib/safariData";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function SafariBookingCTA({ safari }: { safari: SafariPackage }) {
   return (
@@ -83,7 +84,7 @@ export default function SafariBookingCTA({ safari }: { safari: SafariPackage }) 
 
               {/* WhatsApp */}
               <a
-                href="https://wa.me/61416482262"
+                href={siteConfig.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex-1 flex flex-col items-center justify-center gap-2 bg-[#25D366] text-white rounded-2xl px-6 py-6 font-black text-sm tracking-widest uppercase text-center hover:bg-[#1da851] transition-colors duration-300 shadow-xl"
@@ -97,7 +98,7 @@ export default function SafariBookingCTA({ safari }: { safari: SafariPackage }) 
 
             {/* Call Strip */}
             <a
-              href="tel:+61416482262"
+              href={siteConfig.contact.phoneHref}
               className="group flex items-center justify-between gap-4 p-5 rounded-2xl border-2 border-dashed border-deep-charcoal/20 hover:border-sunset-gold hover:bg-warm-sand/30 transition-all duration-300"
             >
               <div className="flex items-center gap-4">
@@ -108,7 +109,7 @@ export default function SafariBookingCTA({ safari }: { safari: SafariPackage }) 
                 </div>
                 <div>
                   <span className="block text-xs font-bold uppercase tracking-widest text-safari-brown/50 mb-0.5">Global Inquiries</span>
-                  <span className="block text-lg font-extrabold text-deep-charcoal group-hover:text-sunset-gold transition-colors">+61 416 482 262</span>
+                  <span className="block text-lg font-extrabold text-deep-charcoal group-hover:text-sunset-gold transition-colors">{siteConfig.contact.phoneDisplay}</span>
                 </div>
               </div>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-deep-charcoal/30 group-hover:text-sunset-gold group-hover:translate-x-1 transition-all duration-300">

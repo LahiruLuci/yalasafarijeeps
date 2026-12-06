@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function ContactDetails() {
    return (
@@ -77,7 +78,7 @@ export default function ContactDetails() {
                      <div>
                         <span className="text-sunset-gold font-black text-[9px] tracking-[0.4em] uppercase mb-8 block">DIRECT LINES</span>
                         <p className="text-soft-beige font-black text-xl mb-6 tracking-tight hover:text-sunset-gold transition-colors">
-                           <a href="tel:+61416482262">+61 416 482 262</a>
+                           <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a>
                         </p>
                         <p className="text-warm-sand/40 text-base italic">
                            <a href="mailto:info@yalasafarijeeps.com" className="hover:text-sunset-gold transition-colors">info@yalasafarijeeps.com</a>

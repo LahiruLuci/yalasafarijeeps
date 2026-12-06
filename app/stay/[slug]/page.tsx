@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Check, MapPin, Users, Info, CalendarDays, Key, Image as ImageIcon } from "lucide-react";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema"; // Assuming standard breadcrumb usage
+import { siteConfig } from "@/lib/siteConfig";
 
 // Next.js 15+ parameter structure
 type Props = {
@@ -236,7 +237,7 @@ export default async function HotelDetailPage({ params }: Props) {
                             If you&apos;re considering this property as part of your Yala trip, contact us and we&apos;ll be happy to help with general stay and safari planning information.
                         </p>
                         <a
-                            href={`https://wa.me/61416482262?text=${encodeURIComponent(`Hi, I'm planning a Yala safari and I'm interested in staying at ${hotel.name}. Could you please help me with more information?`)}`}
+                            href={`${siteConfig.contact.whatsappHref}?text=${encodeURIComponent(`Hi, I'm planning a Yala safari and I'm interested in staying at ${hotel.name}. Could you please help me with more information?`)}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-3 bg-[#25D366] text-white px-8 py-4 rounded-full font-black text-sm tracking-widest uppercase hover:scale-105 transition-transform"

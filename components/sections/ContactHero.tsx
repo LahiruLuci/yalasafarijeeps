@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function ContactHero() {
    return (
@@ -89,7 +90,7 @@ export default function ContactHero() {
                         <div>
                            <p className="text-soft-beige font-black text-sm uppercase tracking-widest mb-1">Direct Line</p>
                            <p className="text-warm-sand/40 font-medium hover:text-sunset-gold transition-colors">
-                              <a href="tel:+61416482262">+61 416 482 262</a>
+                              <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a>
                            </p>
                         </div>
                      </div>

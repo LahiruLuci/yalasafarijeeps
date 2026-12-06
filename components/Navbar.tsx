@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/lib/siteConfig";
+import brandLogo from "@/public/images/logo-new.webp";
 
 import { trackEvent } from "@/lib/analytics";
 
@@ -59,7 +60,7 @@ export default function Navbar() {
                 : "w-16 h-16 md:w-24 md:h-24"
                 }`}>
                 <Image
-                  src="/images/logo-new.webp"
+                  src={brandLogo}
                   alt="Yala Safari Jeeps Logo"
                   fill
                   sizes="(max-width: 768px) 80px, 128px"
@@ -125,7 +126,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center px-6 py-6 w-full border-b border-white/10 bg-[#3E3B2F]">
           <div className="relative w-20 h-20">
             <Image
-              src="/images/logo-new.webp"
+              src={brandLogo}
               alt="Yala Safari Jeeps Logo"
               fill
               sizes="96px"

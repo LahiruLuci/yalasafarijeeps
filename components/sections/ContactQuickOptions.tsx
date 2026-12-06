@@ -1,11 +1,13 @@
 "use client";
 
+import { siteConfig } from "@/lib/siteConfig";
+
 const contactMethods = [
    {
       name: "WhatsApp",
       label: "INSTANT CHAT",
-      value: "+61 416 482 262",
-      href: "https://wa.me/61416482262",
+      value: siteConfig.contact.phoneDisplay,
+      href: siteConfig.contact.whatsappHref,
       desc: "Average response: < 5 mins",
       icon: (
          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-sunset-gold">
@@ -17,8 +19,8 @@ const contactMethods = [
    {
       name: "Direct Call",
       label: "VOICE SUPPORT",
-      value: "+61 416 482 262",
-      href: "tel:+61416482262",
+      value: siteConfig.contact.phoneDisplay,
+      href: siteConfig.contact.phoneHref,
       desc: "Available for urgent booking",
       icon: (
          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-sunset-gold">

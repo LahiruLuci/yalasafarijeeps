@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function AboutPreview() {
   return (
@@ -47,7 +48,7 @@ export default function AboutPreview() {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-xs text-safari-brown uppercase tracking-widest font-bold">24/7 Support</span>
-                  <a href="tel:+61416482262" className="text-deep-charcoal font-bold text-lg hover:text-sunset-gold transition-colors">+61 416 482 262</a>
+                  <a href={siteConfig.contact.phoneHref} className="text-deep-charcoal font-bold text-lg hover:text-sunset-gold transition-colors">{siteConfig.contact.phoneDisplay}</a>
                 </div>
               </div>
             </div>
@@ -70,21 +71,21 @@ export default function AboutPreview() {
             {/* Decorative background blocks overlapping the image */}
             <div className="absolute -z-10 -bottom-6 -right-6 w-3/4 h-3/4 bg-olive-green rounded-3xl" />
 
-            {/* Overlay statistics card */}
-            <div className="absolute -left-8 md:-left-12 bottom-12 bg-white p-6 rounded-2xl shadow-xl z-20 flex items-center gap-5 border border-warm-sand/50 hidden sm:flex">
-              <div className="bg-warm-sand/40 text-sunset-gold w-14 h-14 rounded-full flex items-center justify-center">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
+              {/* Overlay statistics card */}
+              <div className="absolute -left-8 md:-left-12 bottom-12 bg-white p-6 rounded-2xl shadow-xl z-20 flex items-center gap-5 border border-warm-sand/50 hidden sm:flex">
+                <div className="bg-warm-sand/40 text-sunset-gold w-14 h-14 rounded-full flex items-center justify-center">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-2xl font-extrabold text-deep-charcoal">PRIVATE SAFARIS</span>
+                  <span className="text-sm text-safari-brown font-bold tracking-wider uppercase">Personal Yala Experiences</span>
+                </div>
               </div>
-              <div className="flex flex-col">
-                <span className="text-3xl font-extrabold text-deep-charcoal">5000+</span>
-                <span className="text-sm text-safari-brown font-bold tracking-wider uppercase">Happy Explorers</span>
-              </div>
-            </div>
           </div>
 
         </div>

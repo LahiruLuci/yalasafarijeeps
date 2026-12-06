@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { siteConfig } from "@/lib/siteConfig";
 
 const safariTypes = [
   {
@@ -182,7 +183,7 @@ export default function SafariTypesList() {
                 </svg>
               </Link>
               <a
-                href="https://wa.me/61416482262"
+                href={siteConfig.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366]/5 border border-[#25D366]/20 text-[#25D366] font-bold text-sm tracking-widest uppercase rounded-full hover:bg-[#25D366]/10 hover:border-[#25D366]/40 transition-all duration-300 group/wa"

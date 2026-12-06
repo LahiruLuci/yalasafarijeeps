@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { siteConfig } from "@/lib/siteConfig";
 
 export default function BookingCTA() {
   return (
@@ -65,7 +66,7 @@ export default function BookingCTA() {
 
             {/* The Echoing WhatsApp Button */}
             <a 
-              href="https://wa.me/61416482262"
+              href={siteConfig.contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="relative group/wa w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-5 bg-white/10 backdrop-blur-md border border-white/30 text-white font-bold text-sm tracking-widest uppercase rounded-full overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:bg-white/20 hover:border-white/50"

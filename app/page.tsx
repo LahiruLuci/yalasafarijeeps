@@ -5,6 +5,7 @@ import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import AboutPreview from "@/components/sections/AboutPreview";
 import WildlifeExperiences from "@/components/sections/WildlifeExperiences";
 import FeaturedTours from "@/components/sections/FeaturedTours";
+import TravelJournal from "@/components/sections/TravelJournal";
 import StaySection from "@/components/sections/StaySection";
 import Testimonials from "@/components/sections/Testimonials";
 import BookingCTA from "@/components/sections/BookingCTA";
@@ -29,6 +30,7 @@ export default function Home() {
       <AboutPreview />
       <WildlifeExperiences />
       <FeaturedTours />
+      <TravelJournal />
       <StaySection />
       <Testimonials />
       <BookingCTA />

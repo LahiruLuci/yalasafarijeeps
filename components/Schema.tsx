@@ -1,5 +1,8 @@
 "use client";
 
+import brandLogo from "@/public/images/logo-new.webp";
+import { siteConfig } from "@/lib/siteConfig";
+
 export default function Schema() {
   const jsonLd = {
     "@context": "https://schema.org",
@@ -12,13 +15,13 @@ export default function Schema() {
         "url": "https://yalasafarijeeps.com",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://yalasafarijeeps.com/images/logo-new.webp",
-          "width": "800",
-          "height": "800"
+          "url": new URL(brandLogo.src, "https://yalasafarijeeps.com").href,
+          "width": brandLogo.width,
+          "height": brandLogo.height
         },
         "image": "https://yalasafarijeeps.com/images/yala-banner.jpg",
         "description": "Premium Yala Safari experience provider since 2008. Specializing in Leopard Tracking, Bear Safaris, and luxury wildlife photography expeditions in Yala National Park.",
-        "telephone": "+61 416 482 262",
+        "telephone": siteConfig.contact.phoneDisplay,
         "email": "info@yalasafarijeeps.com",
         "priceRange": "$$$",
         "address": {
