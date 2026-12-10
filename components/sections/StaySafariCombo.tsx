@@ -10,7 +10,7 @@ export default function StaySafariCombo() {
 
          {/* ── Background Detail ── */}
          <div className="absolute top-0 left-0 w-full h-full opacity-[0.03] pointer-events-none z-0">
-            <Image src="/images/img-4.jpg" alt="Safari Detail Texture" fill className="object-cover" />
+            <Image src="/images/blog/img-4.jpg" alt="Safari Detail Texture" fill className="object-cover" />
          </div>
 
          <div className="container mx-auto px-6 md:px-12 relative z-10 flex flex-col items-center text-center">

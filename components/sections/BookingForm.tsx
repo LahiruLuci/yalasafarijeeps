@@ -104,7 +104,7 @@ Please send me the final price and confirm what is included, including park entr
     setStatus("submitting");
 
     try {
-      await fetch("https://formsubmit.co/ajax/info@yalasafarijeeps.com", {
+      await fetch("https://formsubmit.co/ajax/info@yalasafari.online", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -344,7 +344,7 @@ Please send me the final price and confirm what is included, including park entr
           <div className="mt-8 p-6 bg-red-50 text-red-800 rounded-2xl border border-red-200 font-medium text-center">
             JavaScript is disabled. For prompt booking, please contact us directly via WhatsApp:
             <a href={siteConfig.contact.whatsappHref} className="block mt-2 font-black text-lg underline">{siteConfig.contact.phoneDisplay}</a>
-            or email us at <a href="mailto:info@yalasafarijeeps.com" className="font-black underline">info@yalasafarijeeps.com</a>
+            or email us at <a href="mailto:info@yalasafari.online" className="font-black underline">info@yalasafari.online</a>
           </div>
         </noscript>
       </form>
@@ -401,7 +401,7 @@ export default function BookingForm({ initialPackage = "" }: BookingFormProps) {
                   <span className="text-[10px] font-black uppercase tracking-[0.3em] text-sunset-gold/50 mb-2">Emergency Support</span>
                   <div className="flex flex-col gap-1">
                     <a href={siteConfig.contact.phoneHref} className="text-2xl font-black text-soft-beige hover:text-sunset-gold transition-colors">{siteConfig.contact.phoneDisplay}</a>
-                    <a href="mailto:info@yalasafarijeeps.com" className="text-warm-sand hover:text-sunset-gold transition-colors font-bold break-all">info@yalasafarijeeps.com</a>
+                    <a href="mailto:info@yalasafari.online" className="text-warm-sand hover:text-sunset-gold transition-colors font-bold break-all">info@yalasafari.online</a>
                   </div>
                 </div>
               </div>

@@ -3,14 +3,14 @@ const whatsappNumber = phoneDisplay.replace(/\D/g, "");
 
 export const siteConfig = {
     name: "Yala Safari Jeeps",
-    siteUrl: "https://yalasafarijeeps.com",
+    siteUrl: "https://www.yalasafari.online",
     contact: {
         phoneDisplay,
         phoneHref: `tel:+${whatsappNumber}`,
         whatsappNumber,
         whatsappHref: `https://wa.me/${whatsappNumber}`,
-        email: "info@yalasafarijeeps.com",
-        emailHref: "mailto:info@yalasafarijeeps.com",
+        email: "info@yalasafari.online",
+        emailHref: "mailto:info@yalasafari.online",
         address: "Kirinda Road, Tissamaharama, Southern Province, Sri Lanka 82600",
     },
     social: {

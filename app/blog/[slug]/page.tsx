@@ -24,10 +24,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   if (!post) {
     return {
-      title: "Guide Not Found | Yala Safari Jeeps",
+      title: "Guide Not Found",
       description: "The requested Yala safari guide could not be found.",
       alternates: {
-        canonical: "https://yalasafarijeeps.com/blog",
+        canonical: "https://www.yalasafari.online/blog",
       },
     };
   }
@@ -36,12 +36,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     slug === "yala-national-park-safari-guide"
       ? "Yala National Park Safari Guide | Jeep Safari, Wildlife & Travel Tips"
       : slug === "morning-vs-evening-yala-safari"
-        ? "Morning vs Evening Yala Safari: Which Should You Choose? | Yala Safari Jeeps"
+        ? "Morning vs Evening Yala Safari: Which Should You Choose?"
         : slug === "best-time-to-visit-yala-national-park"
-          ? "Best Time to Visit Yala National Park: Month-by-Month Guide | Yala Safari Jeeps"
+          ? "Best Time to Visit Yala National Park: Month-by-Month Guide"
           : slug === "yala-safari-cost"
-            ? "Yala Safari Cost: Jeep, Park Tickets & Fees Explained | Yala Safari Jeeps"
-            : `${post.title} | Yala Safari Jeeps`;
+            ? "Yala Safari Cost: Jeep, Park Tickets & Fees Explained"
+            : post.title;
 
   const seoDescription =
     slug === "yala-national-park-safari-guide"
@@ -58,12 +58,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     title: seoTitle,
     description: seoDescription,
     alternates: {
-      canonical: `https://yalasafarijeeps.com${post.slug}`,
+      canonical: `https://www.yalasafari.online${post.slug}`,
     },
     openGraph: {
       title: seoTitle,
       description: seoDescription,
-      url: `https://yalasafarijeeps.com${post.slug}`,
+      url: `https://www.yalasafari.online${post.slug}`,
       siteName: "Yala Safari Jeeps",
       locale: "en_US",
       type: "article",
@@ -107,17 +107,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.description,
-    image: [`https://yalasafarijeeps.com${post.image}`],
+    image: [`https://www.yalasafari.online${post.image}`],
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://yalasafarijeeps.com${post.slug}`,
+      "@id": `https://www.yalasafari.online${post.slug}`,
     },
     publisher: {
       "@type": "Organization",
       name: "Yala Safari Jeeps",
       logo: {
         "@type": "ImageObject",
-        url: new URL(brandLogo.src, "https://yalasafarijeeps.com").href,
+        url: new URL(brandLogo.src, "https://www.yalasafari.online").href,
       },
     },
   };

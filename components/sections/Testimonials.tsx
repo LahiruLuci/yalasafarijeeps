@@ -40,7 +40,7 @@ const testimonials = [
     date: "November 2025",
     rating: 5,
     title: "Exceptional from start to finish",
-    text: "From the seamless hotel pickup to the beautifully arranged wilderness picnic, every detail was perfect. Our tracker anticipated the animals&apos; movements beautifully. Highly recommend the evening drive!",
+    text: "From the seamless hotel pickup to the beautifully arranged wilderness picnic, every detail was perfect. Our tracker anticipated the animals' movements beautifully. Highly recommend the evening drive!",
   },
   {
     id: 4,
@@ -50,7 +50,7 @@ const testimonials = [
     color: "bg-[#A65B3B]",
     date: "August 2025",
     rating: 5,
-    title: "A photographer&apos;s ultimate dream",
+    title: "A photographer's ultimate dream",
     text: "As a wildlife photographer, positioning is everything. Our driver incredibly understood angles and lighting, maneuvering us into perfect positions without stressing the animals. Got the shot of a lifetime.",
   },
   {

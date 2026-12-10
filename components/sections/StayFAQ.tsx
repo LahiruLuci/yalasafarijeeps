@@ -60,7 +60,7 @@ export default function StayFAQ() {
                      </div>
                      <div>
                         <p className="text-deep-charcoal font-black text-sm uppercase tracking-widest">Still have questions?</p>
-                        <a href="mailto:info@yalasafarijeeps.com" className="text-sunset-gold font-bold text-xs uppercase border-b border-sunset-gold pb-0.5 hover:text-olive-green hover:border-olive-green transition-colors inline-block mt-1">Contact Our Team</a>
+                        <a href="mailto:info@yalasafari.online" className="text-sunset-gold font-bold text-xs uppercase border-b border-sunset-gold pb-0.5 hover:text-olive-green hover:border-olive-green transition-colors inline-block mt-1">Contact Our Team</a>
                      </div>
                   </div>
                </div>

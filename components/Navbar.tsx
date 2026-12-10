@@ -43,10 +43,22 @@ export default function Navbar() {
     { name: "Contact", href: "/contact" },
   ];
 
+  // Pages whose top section is a dark hero image: the transparent header with
+  // white text is readable there. Every other page (blog index + articles,
+  // privacy policy, terms, style guide, 404) starts on a light background,
+  // where white-on-transparent nav links were invisible — so the header must
+  // start solid on those pages.
+  const hasDarkHero =
+    pathname === "/" ||
+    ["/about", "/safari", "/tours", "/stay", "/booking", "/contact"].some(
+      (p) => pathname === p || pathname.startsWith(`${p}/`)
+    );
+  const solidHeader = isScrolled || !hasDarkHero;
+
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${isScrolled
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${solidHeader
           ? "bg-olive-green/95 backdrop-blur-md shadow-md py-3"
           : "bg-transparent py-5"
           }`}
@@ -84,7 +96,7 @@ export default function Navbar() {
                   href={link.href}
                   className={`text-[13px] font-bold uppercase tracking-widest transition-all relative group flex flex-col items-center ${isActive
                     ? "text-sunset-gold"
-                    : (isScrolled ? "text-soft-beige hover:text-sunset-gold" : "text-white hover:text-sunset-gold")
+                    : (solidHeader ? "text-soft-beige hover:text-sunset-gold" : "text-white hover:text-sunset-gold")
                     }`}
                 >
                   {link.name}
@@ -110,9 +122,9 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
           >
-            <div className={`w-6 h-0.5 mb-1.5 transition-all ${isScrolled || mobileMenuOpen ? 'bg-soft-beige' : 'bg-white'} ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
-            <div className={`w-6 h-0.5 mb-1.5 transition-all ${isScrolled || mobileMenuOpen ? 'bg-soft-beige' : 'bg-white'} ${mobileMenuOpen ? 'opacity-0' : ''}`}></div>
-            <div className={`w-6 h-0.5 transition-all ${isScrolled || mobileMenuOpen ? 'bg-soft-beige' : 'bg-white'} ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
+            <div className={`w-6 h-0.5 mb-1.5 transition-all ${solidHeader || mobileMenuOpen ? 'bg-soft-beige' : 'bg-white'} ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></div>
+            <div className={`w-6 h-0.5 mb-1.5 transition-all ${solidHeader || mobileMenuOpen ? 'bg-soft-beige' : 'bg-white'} ${mobileMenuOpen ? 'opacity-0' : ''}`}></div>
+            <div className={`w-6 h-0.5 transition-all ${solidHeader || mobileMenuOpen ? 'bg-soft-beige' : 'bg-white'} ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></div>
           </button>
         </div>
       </header>

@@ -6,7 +6,7 @@ export const metadata = {
   title: "Sri Lanka Wildlife & Safari Tours",
   description: "Discover multi-day Sri Lanka safari and wildlife tour packages. Combine Yala National Park safaris with Ella, Kandy, and Galle.",
   alternates: {
-    canonical: "https://yalasafarijeeps.com/tours",
+    canonical: "https://www.yalasafari.online/tours",
   },
   openGraph: {
     title: "Sri Lanka Wildlife & Safari Tours",

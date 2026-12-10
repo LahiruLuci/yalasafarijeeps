@@ -40,7 +40,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-warm-sand/70 leading-relaxed max-w-sm mt-4">
-              At {siteConfig.name}, we are more than just a safari company; we are your dedicated companions in exploring the untamed beauty of Yala National Park and beyond.
+              {`At ${siteConfig.name}, we are more than just a safari company; we are your dedicated companions in exploring the untamed beauty of Yala National Park and beyond.`}
             </p>
             <div className="flex gap-4 mt-2">
               <a href={siteConfig.social.facebook} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sunset-gold hover:border-sunset-gold hover:text-deep-charcoal transition-all duration-300 transform hover:-translate-y-1">
@@ -144,7 +144,7 @@ export default function Footer() {
 
         {/* Global Copyright Section */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-warm-sand/50 font-medium">
-          <p>© {currentYear} {siteConfig.name}. All rights reserved.</p>
+          <p>{`© ${currentYear} ${siteConfig.name}. All rights reserved.`}</p>
           <div className="flex gap-6">
             <Link href="/privacy-policy" className="hover:text-sunset-gold transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-sunset-gold transition-colors">Terms of Service</Link>

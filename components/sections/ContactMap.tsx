@@ -14,7 +14,7 @@ export default function ContactMap() {
       
       {/* ── Background Detail Texture ── */}
       <div className="absolute inset-0 opacity-[0.03] z-0 pointer-events-none">
-         <Image src="/images/img-4.jpg" alt="Safari Map Texture" fill className="object-cover" />
+         <Image src="/images/blog/img-4.jpg" alt="Safari Map Texture" fill className="object-cover" />
       </div>
 
       <div className="container mx-auto px-6 md:px-12 relative z-10">

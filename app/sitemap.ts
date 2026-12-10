@@ -1,9 +1,21 @@
 import type { MetadataRoute } from 'next';
+import { blogPosts } from '@/lib/blogData';
 
-const baseUrl = 'https://www.yalasafarijeeps.com';
+const baseUrl = 'https://www.yalasafari.online';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
+    // Blog index + every article (generated from lib/blogData so new
+    // posts are included automatically).
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: new Date('2026-09-09'),
+    },
+    ...blogPosts.map((post) => ({
+      url: `${baseUrl}${post.slug}`,
+      lastModified: new Date('2026-09-09'),
+    })),
+
     {
       url: `${baseUrl}/`,
       lastModified: new Date('2026-09-09'),

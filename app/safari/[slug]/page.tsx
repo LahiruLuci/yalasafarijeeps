@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!safari) return {};
 
   const titleMap: Record<string, string> = {
-    'morning': 'Morning Yala Safari Jeep Tour | Yala Safari Jeeps',
-    'evening': 'Evening Yala Safari Jeep Tour | Yala Safari Jeeps',
+    'morning': 'Morning Yala Safari Jeep Tour',
+    'evening': 'Evening Yala Safari Jeep Tour',
     'tailor-made': 'Tailor-Made Yala Safari | Private Safari Experience'
   };
 
@@ -35,12 +35,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: seoTitle,
     description: metaDescription,
     alternates: {
-      canonical: `https://yalasafarijeeps.com/safari/${slug}`,
+      canonical: `https://www.yalasafari.online/safari/${slug}`,
     },
     openGraph: {
       title: seoTitle,
       description: safari.longDescription.slice(0, 160),
-      url: `https://yalasafarijeeps.com/safari/${slug}`,
+      url: `https://www.yalasafari.online/safari/${slug}`,
       siteName: "Yala Safari Jeeps",
       locale: "en_US",
       type: "article",

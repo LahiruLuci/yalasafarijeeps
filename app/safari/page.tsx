@@ -6,7 +6,7 @@ export const metadata = {
   title: "Yala Safari Packages",
   description: "Compare Morning, Evening and Tailor-Made Yala safari options with private jeep arrangements, local pickup support and direct booking for Yala National Park.",
   alternates: {
-    canonical: "https://yalasafarijeeps.com/safari",
+    canonical: "https://www.yalasafari.online/safari",
   },
   openGraph: {
     title: "Yala Safari Packages | Morning, Evening & Tailor-Made",

@@ -9,20 +9,20 @@ export default function Schema() {
     "@graph": [
       {
         "@type": "TravelAgency",
-        "@id": "https://yalasafarijeeps.com/#organization",
+        "@id": "https://www.yalasafari.online/#organization",
         "name": "Yala Safari Jeeps",
         "alternateName": "Yala Safari Jeeps Sri Lanka",
-        "url": "https://yalasafarijeeps.com",
+        "url": "https://www.yalasafari.online",
         "logo": {
           "@type": "ImageObject",
-          "url": new URL(brandLogo.src, "https://yalasafarijeeps.com").href,
+          "url": new URL(brandLogo.src, "https://www.yalasafari.online").href,
           "width": brandLogo.width,
           "height": brandLogo.height
         },
-        "image": "https://yalasafarijeeps.com/images/yala-banner.jpg",
+        "image": "https://www.yalasafari.online/images/yala-banner.jpg",
         "description": "Premium Yala Safari experience provider since 2008. Specializing in Leopard Tracking, Bear Safaris, and luxury wildlife photography expeditions in Yala National Park.",
         "telephone": siteConfig.contact.phoneDisplay,
-        "email": "info@yalasafarijeeps.com",
+        "email": "info@yalasafari.online",
         "priceRange": "$$$",
         "address": {
           "@type": "PostalAddress",
@@ -113,14 +113,14 @@ export default function Schema() {
       },
       {
         "@type": "WebSite",
-        "@id": "https://yalasafarijeeps.com/#website",
-        "url": "https://yalasafarijeeps.com",
+        "@id": "https://www.yalasafari.online/#website",
+        "url": "https://www.yalasafari.online",
         "name": "Yala Safari Jeeps",
         "description": "Premium Yala Safari Experience",
-        "publisher": { "@id": "https://yalasafarijeeps.com/#organization" },
+        "publisher": { "@id": "https://www.yalasafari.online/#organization" },
         "potentialAction": {
           "@type": "SearchAction",
-          "target": "https://yalasafarijeeps.com/safari?q={search_term_string}",
+          "target": "https://www.yalasafari.online/safari?q={search_term_string}",
           "query-input": "required name=search_term_string"
         }
       }

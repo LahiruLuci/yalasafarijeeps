@@ -6,7 +6,7 @@ const features = [
   {
     id: 1,
     title: "Expert Local Trackers",
-    description: "Our guides possess an intimate knowledge of Yala&apos;s terrain and wildlife behaviors, significantly increasing your chances of spotting the elusive leopard.",
+    description: "Our guides possess an intimate knowledge of Yala's terrain and wildlife behaviors, significantly increasing your chances of spotting the elusive leopard.",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
@@ -29,7 +29,7 @@ const features = [
   {
     id: 3,
     title: "Ethical Eco-Tourism",
-    description: "We are deeply committed to sustainable practices that protect Yala&apos;s delicate ecosystem while providing you a pristine, undisturbed experience.",
+    description: "We are deeply committed to sustainable practices that protect Yala's delicate ecosystem while providing you a pristine, undisturbed experience.",
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"></path>

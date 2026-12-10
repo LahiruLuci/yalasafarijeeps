@@ -39,7 +39,7 @@ const stays = [
     name: "Leopard Trails Yala",
     type: "Tented Safari Experience",
     location: "Yala Area",
-    image: "/images/cinnamon-wild/cinnamon-wild-hotel-yala-2.jpg", // Using placeholder image from existing assets
+    image: "/images/leopard-nest/leopard-nest.jpg",
     description: "An immersive tented safari camp blending classic explorer aesthetics with modern comforts.",
     tags: ["Glamping", "Authentic", "Nature"],
     color: "bg-sunset-gold",
