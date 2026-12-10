@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     template: "%s | Yala Safari Jeeps",
   },
   description: "Book private Yala National Park jeep safaris with local guides, hotel pickup, and WhatsApp confirmation.",
+  verification: {
+    google: "5uIO1pSFuu0NBd1A7woM89OG4TRbZYxNy8PzBUJ1Hko",
+  },
   alternates: {
     canonical: "/"
   },
