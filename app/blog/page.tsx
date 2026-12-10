@@ -6,11 +6,11 @@ import { blogPosts, getFeaturedPost } from "@/lib/blogData";
 import BlogCard from "@/components/sections/BlogCard";
 
 export const metadata: Metadata = {
-  title: "Yala Safari Blog & Travel Guides | Yala Safari Jeeps",
+  title: "Yala Safari Blog & Travel Guides",
   description:
     "Explore practical Yala safari guides, wildlife tips, travel advice and planning information for visiting Yala National Park in Sri Lanka.",
   alternates: {
-    canonical: "https://yalasafarijeeps.com/blog",
+    canonical: "https://www.yalasafari.online/blog",
   },
 };
 

@@ -32,8 +32,8 @@ const contactMethods = [
    {
       name: "Official Email",
       label: "INQUIRY DESK",
-      value: "info@yalasafarijeeps.com",
-      href: "mailto:info@yalasafarijeeps.com",
+      value: "info@yalasafari.online",
+      href: "mailto:info@yalasafari.online",
       desc: "Detailed itineraries & quotes",
       icon: (
          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-sunset-gold">

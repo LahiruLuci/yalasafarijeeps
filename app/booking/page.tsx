@@ -9,7 +9,7 @@ export const metadata = {
   title: "Book Your Yala Safari Jeep",
   description: "Send your Yala safari booking request with package, date, pickup location, and traveler details. No payment required — we confirm availability by WhatsApp.",
   alternates: {
-    canonical: "https://yalasafarijeeps.com/booking",
+    canonical: "https://www.yalasafari.online/booking",
   },
 };
 

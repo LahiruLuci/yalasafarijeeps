@@ -5,7 +5,7 @@ export const metadata: Metadata = {
     title: 'Terms of Service',
     description: 'Review the terms for Yala Safari Jeeps enquiries, bookings, park entrance tickets, pickup arrangements, wildlife sightings and safari services.',
     alternates: {
-        canonical: 'https://yalasafarijeeps.com/terms',
+        canonical: 'https://www.yalasafari.online/terms',
     }
 };
 

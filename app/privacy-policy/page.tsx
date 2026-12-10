@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     title: 'Privacy Policy',
     description: 'Read how Yala Safari Jeeps collects, uses and protects information provided through safari enquiries, bookings, WhatsApp and our website.',
     alternates: {
-        canonical: 'https://yalasafarijeeps.com/privacy-policy',
+        canonical: 'https://www.yalasafari.online/privacy-policy',
     }
 };
 
@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
                 <section className="prose prose-lg prose-safari-brown max-w-none text-safari-brown/90">
                     <p className="font-medium text-lg leading-relaxed mb-10">
                         Yala Safari Jeeps respects your privacy and is committed to handling your personal information responsibly.
-                        This Privacy Policy explains what information we may collect when you visit yalasafarijeeps.com, contact us,
+                        This Privacy Policy explains what information we may collect when you visit www.yalasafari.online, contact us,
                         submit a safari enquiry, or communicate with us through WhatsApp, email, or other available contact methods.
                     </p>
 

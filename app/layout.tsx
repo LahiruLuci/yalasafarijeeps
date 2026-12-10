@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 import Script from "next/script";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yalasafarijeeps.com"),
+  metadataBase: new URL("https://www.yalasafari.online"),
   title: {
     default: "Yala Safari Jeep Tours | Private Yala National Park Safaris",
     template: "%s | Yala Safari Jeeps",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Yala Safari Jeeps | Premium Safari Experience in Sri Lanka",
     description: "Experience the wild beauty of Yala National Park with Yala Safari Jeeps. Book your premium, luxury safari adventure in Sri Lanka today.",
-    url: "https://yalasafarijeeps.com",
+    url: "https://www.yalasafari.online",
     siteName: "Yala Safari Jeeps",
     locale: "en_US",
     type: "website",

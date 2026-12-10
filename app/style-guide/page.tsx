@@ -1,7 +1,7 @@
 import React from "react";
 
 export const metadata = {
-  title: "Style Guide - Yala Safari Jeeps",
+  title: "Style Guide",
   description: "Common site styles and design system based on AGENTS.md",
 };
 

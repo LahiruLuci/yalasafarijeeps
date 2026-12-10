@@ -19,7 +19,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: 'https://yalasafarijeeps.com/sitemap.xml',
-    host: 'https://yalasafarijeeps.com',
+    sitemap: 'https://www.yalasafari.online/sitemap.xml',
+    host: 'https://www.yalasafari.online',
   };
 }

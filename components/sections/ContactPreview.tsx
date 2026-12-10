@@ -216,7 +216,7 @@ export default function ContactPreview() {
                 </div>
                 <div>
                   <span className="block text-xs font-bold uppercase tracking-wider text-safari-brown/70 mb-0.5">Email</span>
-                  <a href="mailto:info@yalasafarijeeps.com" className="block text-deep-charcoal font-bold hover:text-sunset-gold transition-colors break-all md:break-normal">info@yalasafarijeeps.com</a>
+                  <a href="mailto:info@yalasafari.online" className="block text-deep-charcoal font-bold hover:text-sunset-gold transition-colors break-all md:break-normal">info@yalasafari.online</a>
                 </div>
               </div>
 

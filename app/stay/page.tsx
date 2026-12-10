@@ -10,10 +10,10 @@ import StaySafariCombo from "../../components/sections/StaySafariCombo";
 import StayFAQ from "../../components/sections/StayFAQ";
 
 export const metadata: Metadata = {
-  title: "Places to Stay Near Yala National Park | Yala Safari Jeeps",
+  title: "Places to Stay Near Yala National Park",
   description: "Explore hotels, lodges and safari-style accommodation near Yala National Park, with useful stay information for planning your Yala safari.",
   alternates: {
-    canonical: "https://yalasafarijeeps.com/stay",
+    canonical: "https://www.yalasafari.online/stay",
   },
 };
 

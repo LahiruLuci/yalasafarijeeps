@@ -98,7 +98,7 @@ Please contact me at your earliest convenience.`;
         setStatus("submitting");
 
         try {
-            await fetch("https://formsubmit.co/ajax/info@yalasafarijeeps.com", {
+            await fetch("https://formsubmit.co/ajax/info@yalasafari.online", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -414,7 +414,7 @@ export default function ContactPageClient() {
 
                         {/* Email Card */}
                         <a
-                            href="mailto:info@yalasafarijeeps.com"
+                            href="mailto:info@yalasafari.online"
                             data-event="email_click"
                             className="group flex flex-col items-center text-center p-8 rounded-3xl border-2 border-warm-sand/60 hover:border-olive-green hover:shadow-xl transition-all duration-300 bg-warm-sand/10 hover:bg-olive-green/5"
                         >
@@ -425,7 +425,7 @@ export default function ContactPageClient() {
                                 </svg>
                             </div>
                             <span className="text-[10px] font-black uppercase tracking-widest text-safari-brown/50 mb-2">Email</span>
-                            <p className="font-black text-deep-charcoal text-base mb-4 break-all">info@yalasafarijeeps.com</p>
+                            <p className="font-black text-deep-charcoal text-base mb-4 break-all">info@yalasafari.online</p>
                             <span className="w-full py-3 bg-olive-green text-white font-black text-xs tracking-widest uppercase rounded-full group-hover:scale-105 transition-transform">
                                 Send Email
                             </span>

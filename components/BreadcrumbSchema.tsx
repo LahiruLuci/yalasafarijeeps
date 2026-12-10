@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 export default function BreadcrumbSchema() {
   const pathname = usePathname();
-  const baseUrl = "https://yalasafarijeeps.com";
+  const baseUrl = "https://www.yalasafari.online";
 
   // Create breadcrumb items based on URL segments
   const pathSegments = pathname.split("/").filter((item) => item !== "");

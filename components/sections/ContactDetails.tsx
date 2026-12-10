@@ -81,7 +81,7 @@ export default function ContactDetails() {
                            <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a>
                         </p>
                         <p className="text-warm-sand/40 text-base italic">
-                           <a href="mailto:info@yalasafarijeeps.com" className="hover:text-sunset-gold transition-colors">info@yalasafarijeeps.com</a>
+                           <a href="mailto:info@yalasafari.online" className="hover:text-sunset-gold transition-colors">info@yalasafari.online</a>
                         </p>
                      </div>
                      <div className="mt-10 w-8 h-8 rounded-full border border-sunset-gold/30 flex items-center justify-center text-sunset-gold">

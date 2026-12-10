@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: hotel.seoTitle,
         description: hotel.seoDescription,
         alternates: {
-            canonical: `https://yalasafarijeeps.com/stay/${hotel.slug}`,
+            canonical: `https://www.yalasafari.online/stay/${hotel.slug}`,
         },
     };
 }
@@ -52,9 +52,9 @@ export default async function HotelDetailPage({ params }: Props) {
                         "@context": "https://schema.org",
                         "@type": "BreadcrumbList",
                         "itemListElement": [
-                            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yalasafarijeeps.com" },
-                            { "@type": "ListItem", "position": 2, "name": "Places to Stay", "item": "https://yalasafarijeeps.com/stay" },
-                            { "@type": "ListItem", "position": 3, "name": hotel.name, "item": `https://yalasafarijeeps.com/stay/${hotel.slug}` }
+                            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.yalasafari.online" },
+                            { "@type": "ListItem", "position": 2, "name": "Places to Stay", "item": "https://www.yalasafari.online/stay" },
+                            { "@type": "ListItem", "position": 3, "name": hotel.name, "item": `https://www.yalasafari.online/stay/${hotel.slug}` }
                         ]
                     }),
                 }}
