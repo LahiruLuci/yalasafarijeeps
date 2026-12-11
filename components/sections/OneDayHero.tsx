@@ -10,7 +10,7 @@ import styles from "./OneDayHero.module.css";
    Sunbar ticks stay 24-hour, as on the board. */
 const SCENES = [
   {
-    src: "/images/one-day-in-yala/jeep-sunset.webp",
+    src: "/images/one-day-in-yala-safari/jeep-sunset.webp",
     alt: "A safari jeep driving into low golden sun on a dusty Yala track",
     time: "5:30",
     ampm: "AM",
@@ -27,7 +27,7 @@ const SCENES = [
     body: "This is a real safari day in Yala, hour by hour. Scroll, and live it — from the dark at the gate to the last light on the lagoon.",
   },
   {
-    src: "/images/one-day-in-yala/peacock.webp",
+    src: "/images/one-day-in-yala-safari/peacock.webp",
     alt: "A peacock perched on a branch in Yala with its long tail feathers trailing down",
     time: "6:45",
     ampm: "AM",
@@ -44,7 +44,7 @@ const SCENES = [
     body: "Peacocks flare in the first sun, hornbills cross the track, and somewhere close, a leopard is finishing his night.",
   },
   {
-    src: "/images/one-day-in-yala/bear.webp",
+    src: "/images/one-day-in-yala-safari/bear.webp",
     alt: "A sloth bear walking through dry forest in Yala",
     time: "9:15",
     ampm: "AM",
@@ -61,7 +61,7 @@ const SCENES = [
     body: "Sloth bears tear into termite mounds while the jeep holds its breath. Yala's shyest resident, seen up close.",
   },
   {
-    src: "/images/one-day-in-yala/leopard-rock.webp",
+    src: "/images/one-day-in-yala-safari/leopard-rock.webp",
     alt: "A leopard resting on a large rock in Yala, looking at the camera",
     time: "11:30",
     ampm: "AM",
@@ -78,7 +78,7 @@ const SCENES = [
     body: "Midday heat drives the leopards onto the granite outcrops to catch the breeze. Your tracker knows every rock by name.",
   },
   {
-    src: "/images/one-day-in-yala/elephants-herd.webp",
+    src: "/images/one-day-in-yala-safari/elephants-herd.webp",
     alt: "A large elephant herd crossing open grassland in Yala, a tusker in front",
     time: "3:45",
     ampm: "PM",
@@ -95,7 +95,7 @@ const SCENES = [
     body: "Afternoon is elephant hour — whole herds moving to water, calves learning the route they will walk for sixty years.",
   },
   {
-    src: "/images/one-day-in-yala/croc-sunset.webp",
+    src: "/images/one-day-in-yala-safari/croc-sunset.webp",
     alt: "A crocodile gliding through still water glowing amber at sunset",
     time: "5:50",
     ampm: "PM",
