@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Image from "next/image";
 import { hotels } from "@/data/hotels";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -42,6 +43,24 @@ export default async function HotelDetailPage({ params }: Props) {
         notFound();
     }
 
+    /* Real photos already in public/images/chena-huts/ (24 files).
+       Only Uga Chena Huts has photos wired up so far; other hotels keep the
+       placeholder until their photos are added here. */
+    const photos =
+        hotel.slug === "uga-chena-huts-yala"
+            ? {
+                  hero: "/images/chena-huts/chena-hut-yala-national-park-top.jpg",
+                  gallery: [
+                      "/images/chena-huts/chena-huts-yala-national-park-1.jpg",
+                      "/images/chena-huts/chena-huts-yala-national-park-2.jpg",
+                      "/images/chena-huts/chena-huts-yala-national-park-3.jpg",
+                      "/images/chena-huts/chena-huts-yala-national-park-5.jpg",
+                      "/images/chena-huts/chena-huts-yala-national-park-9.jpg",
+                      "/images/chena-huts/chena-huts-yala-national-park-14.jpg",
+                  ],
+              }
+            : null;
+
     return (
         <main className="min-h-screen bg-warm-sand/20">
             {/* JSON-LD Schema (simplified for informative purpose) */}
@@ -62,14 +81,26 @@ export default async function HotelDetailPage({ params }: Props) {
 
             {/* 1. HERO SECTION */}
             <section className="relative w-full h-[60vh] min-h-[500px] bg-deep-charcoal flex items-center justify-center overflow-hidden">
-                {/* Placeholder for Hero Image */}
-                <div className="absolute inset-0 z-0 bg-deep-charcoal border-b border-white/10 flex items-center justify-center">
-                    {/* // Add hotel images here later */}
-                    <div className="text-white/20 flex flex-col items-center">
-                        <ImageIcon size={48} className="mb-4 opacity-50" />
-                        <span className="font-bold tracking-widest text-sm uppercase">HotelHeroImage Placeholder</span>
+                {photos ? (
+                    <div className="absolute inset-0 z-0">
+                        <Image
+                            src={photos.hero}
+                            alt={`${hotel.name} — luxury huts near Yala National Park`}
+                            fill
+                            priority
+                            sizes="100vw"
+                            className="object-cover"
+                        />
                     </div>
-                </div>
+                ) : (
+                    /* Placeholder for Hero Image */
+                    <div className="absolute inset-0 z-0 bg-deep-charcoal border-b border-white/10 flex items-center justify-center">
+                        <div className="text-white/20 flex flex-col items-center">
+                            <ImageIcon size={48} className="mb-4 opacity-50" />
+                            <span className="font-bold tracking-widest text-sm uppercase">HotelHeroImage Placeholder</span>
+                        </div>
+                    </div>
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal via-deep-charcoal/60 to-transparent z-10" />
 
                 <div className="relative z-20 text-center px-6 max-w-4xl mx-auto mt-20">
@@ -197,13 +228,25 @@ export default async function HotelDetailPage({ params }: Props) {
                         </div>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {/* Add hotel images here later - 4 to 6 placeholders */}
-                        {[1, 2, 3, 4, 5, 6].map((item) => (
-                            <div key={item} className="aspect-square bg-white/5 border border-white/10 rounded-3xl flex flex-col items-center justify-center text-white/20">
-                                <ImageIcon size={32} className="mb-2 opacity-50" />
-                                <span className="text-xs uppercase tracking-widest font-bold">Gallery Image {item}</span>
-                            </div>
-                        ))}
+                        {photos
+                            ? photos.gallery.map((src, idx) => (
+                                  <div key={src} className="relative aspect-[1140/626] overflow-hidden rounded-3xl border border-white/10">
+                                      <Image
+                                          src={src}
+                                          alt={`${hotel.name} — photo ${idx + 1}`}
+                                          fill
+                                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                          className="object-cover"
+                                      />
+                                  </div>
+                              ))
+                            : /* Add hotel images here later - 4 to 6 placeholders */
+                              [1, 2, 3, 4, 5, 6].map((item) => (
+                                  <div key={item} className="aspect-square bg-white/5 border border-white/10 rounded-3xl flex flex-col items-center justify-center text-white/20">
+                                      <ImageIcon size={32} className="mb-2 opacity-50" />
+                                      <span className="text-xs uppercase tracking-widest font-bold">Gallery Image {item}</span>
+                                  </div>
+                              ))}
                     </div>
                 </div>
             </section>

@@ -80,7 +80,7 @@ export default function ContactForm() {
               {/* Trust Indicators Row */}
               <div className="space-y-6">
                  {[
-                   { label: "Response Time", value: "Typically within 2-4 Hours", active: true },
+                   { label: "Response Time", value: "Within 2 hours", active: true },
                    { label: "Data Security", value: "Encrypted Inquiry System", active: false },
                    { label: "Availability", value: "Full Season (2026-2027)", active: false }
                  ].map((stat, i) => (

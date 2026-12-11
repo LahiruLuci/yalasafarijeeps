@@ -27,6 +27,15 @@ function BookingFormInner({ initialPackage = "" }: BookingFormProps) {
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState("");
+
+  // Times that match each package — an Evening Safari can never offer a morning time.
+  const TIME_OPTIONS: Record<string, string[]> = {
+    "Morning Safari": ["Morning", "Flexible Schedule"],
+    "Evening Safari": ["Evening", "Flexible Schedule"],
+    "Tailor-Made Safari": ["Morning", "Evening", "Flexible Schedule"],
+  };
+  const availableTimes = TIME_OPTIONS[formData.package] ?? ["Morning", "Evening", "Flexible Schedule"];
 
   // Track the first interaction with the form
   const handleFormStart = () => {
@@ -39,8 +48,17 @@ function BookingFormInner({ initialPackage = "" }: BookingFormProps) {
   // Autofill Safari Package from props
   useEffect(() => {
     if (initialPackage) {
-      setFormData(prev => ({ ...prev, package: initialPackage }));
+      setFormData(prev => {
+        const times = TIME_OPTIONS[initialPackage] ?? ["Morning", "Evening", "Flexible Schedule"];
+        return {
+          ...prev,
+          package: initialPackage,
+          preferredTime: times.includes(prev.preferredTime) ? prev.preferredTime : times[0],
+        };
+      });
     }
+    // TIME_OPTIONS is a constant map; only the prop should re-run this.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialPackage]);
 
   const today = new Date().toISOString().split("T")[0];
@@ -102,9 +120,10 @@ Please send me the final price and confirm what is included, including park entr
     e.preventDefault();
     if (!validate()) return;
     setStatus("submitting");
+    setSubmitError("");
 
     try {
-      await fetch("https://formsubmit.co/ajax/info@yalasafari.online", {
+      const res = await fetch("https://formsubmit.co/ajax/onlineyalasafari@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -115,6 +134,10 @@ Please send me the final price and confirm what is included, including park entr
           ...formData
         })
       });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || (data && data.success === "false")) {
+        throw new Error(data?.message || "Submission failed");
+      }
       trackEvent("generate_lead", {
         lead_type: "booking",
         safari_package: formData.package.toLowerCase().replace(/\s+/g, '_'),
@@ -124,6 +147,7 @@ Please send me the final price and confirm what is included, including park entr
       setStatus("success");
     } catch (error) {
       console.error("Booking submission error", error);
+      setSubmitError("We couldn't send your request just now. Please try again, or message us on WhatsApp instead.");
       setStatus("idle");
     }
   };
@@ -226,7 +250,15 @@ Please send me the final price and confirm what is included, including park entr
             <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Safari Package *</label>
             <select
               value={formData.package}
-              onChange={e => setFormData({ ...formData, package: e.target.value })}
+              onChange={e => {
+                const pkg = e.target.value;
+                const times = TIME_OPTIONS[pkg] ?? ["Morning", "Evening", "Flexible Schedule"];
+                setFormData(prev => ({
+                  ...prev,
+                  package: pkg,
+                  preferredTime: times.includes(prev.preferredTime) ? prev.preferredTime : times[0],
+                }));
+              }}
               className="w-full bg-warm-sand/5 border border-warm-sand/50 rounded-2xl px-6 py-4 outline-none focus:border-sunset-gold transition-all font-bold text-deep-charcoal text-lg appearance-none cursor-pointer"
             >
               <option>Morning Safari</option>
@@ -258,9 +290,7 @@ Please send me the final price and confirm what is included, including park entr
               onChange={e => setFormData({ ...formData, preferredTime: e.target.value })}
               className="w-full bg-warm-sand/5 border border-warm-sand/50 rounded-2xl px-6 py-4 outline-none focus:border-sunset-gold transition-all font-bold text-deep-charcoal text-lg"
             >
-              <option>Morning</option>
-              <option>Evening</option>
-              <option>Flexible Schedule</option>
+              {availableTimes.map(time => <option key={time}>{time}</option>)}
             </select>
           </div>
 
@@ -319,6 +349,12 @@ Please send me the final price and confirm what is included, including park entr
         </div>
 
         <div className="pt-6 flex flex-col gap-4">
+          <p className="text-sm text-safari-brown/70 font-medium leading-relaxed text-center">
+            <span className="font-bold text-deep-charcoal">Send on WhatsApp</span> opens a WhatsApp chat with your details filled in — the fastest way to reach us. <span className="font-bold text-deep-charcoal">Submit Inquiry via Email</span> emails your request to our team instead; we reply within 2 hours.
+          </p>
+          {submitError && (
+            <p className="text-sm text-red-600 font-bold text-center bg-red-50 border border-red-200 rounded-2xl px-4 py-3">{submitError}</p>
+          )}
           <button
             type="button"
             onClick={handleWhatsAppSubmit}
