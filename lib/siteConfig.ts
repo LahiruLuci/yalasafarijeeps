@@ -14,9 +14,9 @@ export const siteConfig = {
         address: "Kirinda Road, Tissamaharama, Southern Province, Sri Lanka 82600",
     },
     social: {
-        facebook: "#",
-        instagram: "#",
-        tripadvisor: "#",
+        facebook: "https://www.facebook.com/yalasafarijeeps",
+        instagram: "https://www.instagram.com/yalasafarijeeps",
+        tripadvisor: "https://www.tripadvisor.com/Attraction_Review-g304144-d8438183-Reviews-Yala_Safari_Jeeps-Tissamaharama_Southern_Province.html",
         youtube: "#",
     }
 };

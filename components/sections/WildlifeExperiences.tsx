@@ -180,6 +180,7 @@ export default function WildlifeExperiences() {
                   {/* Close Button (Mobile Only Top Right) */}
                   <button
                     onClick={() => setSelectedExp(null)}
+                    aria-label="Close"
                     className="absolute top-6 right-6 md:hidden w-10 h-10 rounded-full bg-black/50 backdrop-blur-md text-white flex items-center justify-center border border-white/20"
                   >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
@@ -199,6 +200,7 @@ export default function WildlifeExperiences() {
                       {/* Close Button (Desktop) */}
                       <button
                         onClick={() => setSelectedExp(null)}
+                        aria-label="Close"
                         className="hidden md:flex w-10 h-10 rounded-full bg-white/5 text-soft-beige hover:bg-sunset-gold hover:text-deep-charcoal items-center justify-center transition-colors cursor-pointer"
                       >
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
