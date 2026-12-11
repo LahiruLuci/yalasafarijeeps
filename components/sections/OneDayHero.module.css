@@ -1,0 +1,306 @@
+/* One Day in Yala — scroll-driven hero (Concept 02).
+   Verbatim rebuild of the design board's Concept 02, adapted only for the
+   real site's fixed Navbar (clock sits lower to clear it) and for Next.js. */
+.track {
+  --green-950: #08170e;
+  --green-900: #0c2317;
+  --green-800: #123120;
+  --green-700: #1b4332;
+  --green-600: #2d6a4f;
+  --sage: #95b8a4;
+  --cream: #f6f1e5;
+  --sand: #e7dcc3;
+  --ink-dim: rgba(246, 241, 229, 0.72);
+  --orange: #e8762d;
+  --orange-2: #f59e4c;
+  --gold: #e9b44c;
+  --serif: var(--font-one-day-serif), Georgia, serif;
+  --sans: var(--font-one-day-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  position: relative;
+  height: 620vh;
+  background: var(--green-900);
+  color: var(--cream);
+  font-family: var(--sans);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--green-900);
+  isolation: isolate;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 17, 10, 0.52) 0%,
+    rgba(6, 17, 10, 0) 26%,
+    rgba(6, 17, 10, 0) 46%,
+    rgba(6, 17, 10, 0.78) 100%
+  );
+}
+
+.scrimSide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(90deg, rgba(6, 17, 10, 0.55) 0%, rgba(6, 17, 10, 0) 55%);
+}
+
+.clock {
+  position: absolute;
+  z-index: 12;
+  left: clamp(18px, 5vw, 64px);
+  /* Board value was clamp(76px, 12vh, 110px); raised so the clock clears
+     the real site's fixed Navbar (up to ~136px tall unscrolled). */
+  top: clamp(132px, 17vh, 168px);
+  pointer-events: none;
+}
+
+.time {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 8vw, 5.4rem);
+  line-height: 1;
+  color: var(--cream);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+
+.time small {
+  font-size: 0.38em;
+  color: var(--orange-2);
+  letter-spacing: 0.14em;
+  margin-left: 0.35em;
+}
+
+.phase {
+  margin-top: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 229, 0.85);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.sunbar {
+  position: absolute;
+  z-index: 12;
+  left: clamp(18px, 5vw, 64px);
+  right: clamp(18px, 5vw, 64px);
+  bottom: 34px;
+  pointer-events: none;
+}
+
+.sunbar .line {
+  height: 2px;
+  background: rgba(246, 241, 229, 0.28);
+  border-radius: 2px;
+  position: relative;
+}
+
+.sun {
+  position: absolute;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 18px 4px rgba(233, 180, 76, 0.65);
+  transform: translate(-50%, -50%);
+  left: 0%;
+}
+
+.ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.ticks span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(246, 241, 229, 0.55);
+  transition: color 0.3s;
+}
+
+.ticks span.on {
+  color: var(--orange-2);
+}
+
+@media (max-width: 560px) {
+  .ticks span:nth-child(even) {
+    display: none;
+  }
+}
+
+.cap {
+  position: absolute;
+  z-index: 10;
+  left: clamp(18px, 5vw, 64px);
+  right: clamp(18px, 5vw, 64px);
+  bottom: clamp(110px, 16vh, 150px);
+  max-width: 640px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cap.on {
+  pointer-events: auto;
+}
+
+.kick {
+  color: var(--orange-2);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+.cap h1,
+.cap h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 6.2vw, 4.3rem);
+  line-height: 1.04;
+  margin: 0 0 14px;
+  color: #fff;
+  letter-spacing: normal;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.55);
+}
+
+.cap h1 em,
+.cap h2 em {
+  font-style: normal;
+  color: var(--orange-2);
+}
+
+.cap p {
+  color: rgba(246, 241, 229, 0.92);
+  font-size: clamp(0.95rem, 1.7vw, 1.13rem);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 46ch;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.65);
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+}
+
+.btnO {
+  background: var(--orange);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(232, 118, 45, 0.4);
+}
+
+.btnW {
+  background: #22b358;
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(20, 120, 60, 0.35);
+}
+
+.hint {
+  position: absolute;
+  z-index: 15;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 22px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 229, 0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+
+.hint::after {
+  content: "";
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(180deg, var(--orange-2), transparent);
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* Short screens (e.g. landscape phones): keep clock and caption clear of
+   the Navbar and the sunbar. */
+@media (max-height: 620px) {
+  .clock {
+    top: 104px;
+  }
+  .cap {
+    bottom: 92px;
+  }
+  .time {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint::after {
+    animation: none;
+  }
+}
