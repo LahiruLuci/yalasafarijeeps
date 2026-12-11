@@ -147,6 +147,7 @@ export default function Navbar() {
           </div>
           <button
             onClick={() => setMobileMenuOpen(false)}
+            aria-label="Close menu"
             className="text-soft-beige p-2 hover:text-sunset-gold transition-colors"
           >
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">

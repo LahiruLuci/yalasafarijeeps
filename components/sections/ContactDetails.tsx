@@ -49,7 +49,7 @@ export default function ContactDetails() {
                   {/* Social Connect Layer */}
                   <div className="mt-20 lg:mt-0 flex gap-4">
                      {['Facebook', 'Instagram', 'TripAdvisor', 'YouTube'].map((social) => (
-                        <button key={social} className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center transition-all hover:bg-sunset-gold hover:text-deep-charcoal group/social">
+                        <button key={social} aria-label={social} className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center transition-all hover:bg-sunset-gold hover:text-deep-charcoal group/social">
                            <span className="text-[8px] font-black uppercase tracking-tighter opacity-40 group-hover/social:opacity-100">{social[0]}</span>
                         </button>
                      ))}

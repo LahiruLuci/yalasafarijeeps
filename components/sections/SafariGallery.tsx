@@ -130,6 +130,7 @@ export default function SafariGallery({ safari }: { safari: SafariPackage }) {
           {/* Close Button */}
           <button
             onClick={closeLightbox}
+            aria-label="Close gallery"
             className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition-colors z-10"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -140,6 +141,7 @@ export default function SafariGallery({ safari }: { safari: SafariPackage }) {
           {/* Prev Button */}
           <button
             onClick={(e) => { e.stopPropagation(); prevImage(); }}
+            aria-label="Previous photo"
             className="absolute left-6 w-12 h-12 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition-colors z-10"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -150,6 +152,7 @@ export default function SafariGallery({ safari }: { safari: SafariPackage }) {
           {/* Next Button */}
           <button
             onClick={(e) => { e.stopPropagation(); nextImage(); }}
+            aria-label="Next photo"
             className="absolute right-6 w-12 h-12 rounded-full bg-white/10 border border-white/20 text-white flex items-center justify-center hover:bg-white/20 transition-colors z-10"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

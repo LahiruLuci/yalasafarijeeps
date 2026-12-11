@@ -43,13 +43,13 @@ export default function Footer() {
               {`At ${siteConfig.name}, we are more than just a safari company; we are your dedicated companions in exploring the untamed beauty of Yala National Park and beyond.`}
             </p>
             <div className="flex gap-4 mt-2">
-              <a href={siteConfig.social.facebook} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sunset-gold hover:border-sunset-gold hover:text-deep-charcoal transition-all duration-300 transform hover:-translate-y-1">
+              <a href={siteConfig.social.facebook} aria-label="Facebook" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sunset-gold hover:border-sunset-gold hover:text-deep-charcoal transition-all duration-300 transform hover:-translate-y-1">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>
               </a>
-              <a href={siteConfig.social.instagram} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sunset-gold hover:border-sunset-gold hover:text-deep-charcoal transition-all duration-300 transform hover:-translate-y-1">
+              <a href={siteConfig.social.instagram} aria-label="Instagram" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sunset-gold hover:border-sunset-gold hover:text-deep-charcoal transition-all duration-300 transform hover:-translate-y-1">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path></svg>
               </a>
-              <a href={siteConfig.social.tripadvisor} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sunset-gold hover:border-sunset-gold hover:text-deep-charcoal transition-all duration-300 transform hover:-translate-y-1">
+              <a href={siteConfig.social.tripadvisor} aria-label="TripAdvisor" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sunset-gold hover:border-sunset-gold hover:text-deep-charcoal transition-all duration-300 transform hover:-translate-y-1">
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M21.582,6.186c-0.23-0.86-0.908-1.538-1.768-1.768C18.254,4,12,4,12,4S5.746,4,4.186,4.418c-0.86,0.23-1.538,0.908-1.768,1.768C2,7.746,2,12,2,12s0,4.254,0.418,5.814c0.23,0.86,0.908,1.538,1.768,1.768C5.746,20,12,20,12,20s6.254,0,7.814-0.418c0.86-0.23,1.538-0.908,1.768-1.768C22,16.254,22,12,22,12S22,7.746,21.582,6.186z M9.667,14.667V9.333L15,12L9.667,14.667z" /></svg>
               </a>
             </div>
