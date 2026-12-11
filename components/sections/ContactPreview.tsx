@@ -14,6 +14,7 @@ export default function ContactPreview() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -34,14 +35,34 @@ export default function ContactPreview() {
     if (!validate()) return;
 
     setIsSubmitting(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    setFormData({ name: "", email: "", subject: "", message: "" });
-    
-    // Reset success message after delay
-    setTimeout(() => setIsSuccess(false), 5000);
+    setSubmitError("");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/onlineyalasafari@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          _subject: "New Homepage Inquiry from Website",
+          ...formData
+        })
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok || (data && data.success === "false")) {
+        throw new Error(data?.message || "Submission failed");
+      }
+      setIsSuccess(true);
+      setFormData({ name: "", email: "", subject: "", message: "" });
+
+      // Reset success message after delay
+      setTimeout(() => setIsSuccess(false), 5000);
+    } catch (error) {
+      console.error("Homepage inquiry error", error);
+      setSubmitError("We couldn't send your message just now. Please try again, or message us on WhatsApp.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -90,7 +111,7 @@ export default function ContactPreview() {
               ) : (
                 <>
                   <h3 className="text-3xl font-extrabold text-white mb-2">Drop a Message</h3>
-                  <p className="text-warm-sand/80 mb-8 font-medium">We usually respond within a few hours.</p>
+                  <p className="text-warm-sand/80 mb-8 font-medium">We usually respond within 2 hours.</p>
 
                   <form className="flex flex-col gap-5" onSubmit={handleSubmit}>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -151,8 +172,11 @@ export default function ContactPreview() {
                       ></textarea>
                     </div>
 
-                    <button 
-                      type="submit" 
+                    {submitError && (
+                      <p className="text-sm text-red-300 font-bold text-center bg-red-500/10 border border-red-400/40 rounded-lg px-4 py-3">{submitError}</p>
+                    )}
+                    <button
+                      type="submit"
                       disabled={isSubmitting}
                       className="mt-4 w-full bg-sunset-gold text-deep-charcoal font-black text-sm tracking-widest uppercase py-4 rounded-lg hover:bg-white transition-colors duration-300 shadow-lg hover:shadow-xl disabled:grayscale disabled:opacity-50"
                     >

@@ -51,6 +51,7 @@ function ContactInquiryForm() {
     });
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+    const [submitError, setSubmitError] = useState("");
 
     const today = new Date().toISOString().split("T")[0];
 
@@ -96,9 +97,10 @@ Please contact me at your earliest convenience.`;
         e.preventDefault();
         if (!validate()) return;
         setStatus("submitting");
+        setSubmitError("");
 
         try {
-            await fetch("https://formsubmit.co/ajax/info@yalasafari.online", {
+            const res = await fetch("https://formsubmit.co/ajax/onlineyalasafari@gmail.com", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -109,6 +111,10 @@ Please contact me at your earliest convenience.`;
                     ...formData
                 })
             });
+            const data = await res.json().catch(() => null);
+            if (!res.ok || (data && data.success === "false")) {
+                throw new Error(data?.message || "Submission failed");
+            }
             trackEvent("generate_lead", {
                 lead_type: "contact",
                 safari_package: formData.safariPackage.toLowerCase().replace(/\s+/g, '_'),
@@ -118,6 +124,7 @@ Please contact me at your earliest convenience.`;
             setStatus("success");
         } catch (error) {
             console.error("Form submission error", error);
+            setSubmitError("We couldn't send your inquiry just now. Please try again, or message us on WhatsApp instead.");
             setStatus("idle");
         }
     };
@@ -255,6 +262,12 @@ Please contact me at your earliest convenience.`;
             </div>
 
             {/* Actions */}
+            <p className="text-sm text-safari-brown/70 font-medium leading-relaxed text-center">
+                <span className="font-bold text-deep-charcoal">Send via WhatsApp</span> opens a WhatsApp chat with your details filled in — the fastest way to reach us. <span className="font-bold text-deep-charcoal">Send Inquiry</span> emails your request to our team instead; we reply within 2 hours.
+            </p>
+            {submitError && (
+                <p className="text-sm text-red-600 font-bold text-center bg-red-50 border border-red-200 rounded-2xl px-4 py-3">{submitError}</p>
+            )}
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
                 <button
                     type="button"
