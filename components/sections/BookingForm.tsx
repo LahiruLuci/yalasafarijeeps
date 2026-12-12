@@ -189,8 +189,8 @@ Please send me the final price and confirm what is included, including park entr
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Full Name */}
           <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Full Name *</label>
-            <input
+            <label htmlFor="booking-name" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Full Name *</label>
+            <input id="booking-name"
               type="text"
               placeholder="John Doe"
               value={formData.fullName}
@@ -203,8 +203,8 @@ Please send me the final price and confirm what is included, including park entr
 
           {/* WhatsApp Number */}
           <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">WhatsApp Number *</label>
-            <input
+            <label htmlFor="booking-whatsapp" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">WhatsApp Number *</label>
+            <input id="booking-whatsapp"
               type="tel"
               placeholder="+1 234 567 890"
               value={formData.whatsapp}
@@ -219,8 +219,8 @@ Please send me the final price and confirm what is included, including park entr
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Email */}
           <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Email Address *</label>
-            <input
+            <label htmlFor="booking-email" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Email Address *</label>
+            <input id="booking-email"
               type="email"
               placeholder="john@example.com"
               value={formData.email}
@@ -233,8 +233,8 @@ Please send me the final price and confirm what is included, including park entr
 
           {/* Country */}
           <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Country (Optional)</label>
-            <input
+            <label htmlFor="booking-country" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Country (Optional)</label>
+            <input id="booking-country"
               type="text"
               placeholder="United Kingdom"
               value={formData.country}
@@ -247,8 +247,8 @@ Please send me the final price and confirm what is included, including park entr
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Safari Package */}
           <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Safari Package *</label>
-            <select
+            <label htmlFor="booking-package" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Safari Package *</label>
+            <select id="booking-package"
               value={formData.package}
               onChange={e => {
                 const pkg = e.target.value;
@@ -269,8 +269,8 @@ Please send me the final price and confirm what is included, including park entr
 
           {/* Preferred Date */}
           <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Preferred Date *</label>
-            <input
+            <label htmlFor="booking-date" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Preferred Date *</label>
+            <input id="booking-date"
               type="date"
               min={today}
               value={formData.date}
@@ -284,8 +284,8 @@ Please send me the final price and confirm what is included, including park entr
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Preferred Time */}
           <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Preferred Time</label>
-            <select
+            <label htmlFor="booking-time" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Preferred Time</label>
+            <select id="booking-time"
               value={formData.preferredTime}
               onChange={e => setFormData({ ...formData, preferredTime: e.target.value })}
               className="w-full bg-warm-sand/5 border border-warm-sand/50 rounded-2xl px-6 py-4 outline-none focus:border-sunset-gold transition-all font-bold text-deep-charcoal text-lg"
@@ -296,8 +296,8 @@ Please send me the final price and confirm what is included, including park entr
 
           {/* Adults */}
           <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Number of Adults</label>
-            <select
+            <label htmlFor="booking-adults" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Number of Adults</label>
+            <select id="booking-adults"
               value={formData.adults}
               onChange={e => setFormData({ ...formData, adults: e.target.value })}
               className="w-full bg-warm-sand/5 border border-warm-sand/50 rounded-2xl px-6 py-4 outline-none focus:border-sunset-gold transition-all font-bold text-deep-charcoal text-lg"
@@ -308,8 +308,8 @@ Please send me the final price and confirm what is included, including park entr
 
           {/* Children */}
           <div className="space-y-2">
-            <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Number of Children</label>
-            <select
+            <label htmlFor="booking-children" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Number of Children</label>
+            <select id="booking-children"
               value={formData.children}
               onChange={e => setFormData({ ...formData, children: e.target.value })}
               className="w-full bg-warm-sand/5 border border-warm-sand/50 rounded-2xl px-6 py-4 outline-none focus:border-sunset-gold transition-all font-bold text-deep-charcoal text-lg"
@@ -321,8 +321,8 @@ Please send me the final price and confirm what is included, including park entr
 
         {/* Pickup Location */}
         <div className="space-y-2">
-          <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Pickup Location *</label>
-          <input
+          <label htmlFor="booking-pickup" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Pickup Location *</label>
+          <input id="booking-pickup"
             type="text"
             placeholder="e.g. Tissamaharama, Yala, Ella, or Hotel Name"
             value={formData.pickupLocation}
@@ -334,8 +334,8 @@ Please send me the final price and confirm what is included, including park entr
 
         {/* Special Requests */}
         <div className="space-y-2">
-          <label className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Tell us about your preferred safari (Optional)</label>
-          <textarea
+          <label htmlFor="booking-requests" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Tell us about your preferred safari (Optional)</label>
+          <textarea id="booking-requests"
             placeholder="Tell us your preferred schedule, interests, group requirements or anything else you'd like us to know..."
             value={formData.specialRequests}
             onChange={e => setFormData({ ...formData, specialRequests: e.target.value })}

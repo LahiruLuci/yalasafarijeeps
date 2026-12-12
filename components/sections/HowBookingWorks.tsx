@@ -7,7 +7,7 @@ export default function HowBookingWorks() {
         {
             number: "01",
             title: "Choose your safari",
-            desc: "Select from morning, evening, or full-day packages based on your wildlife interests."
+            desc: "Select from a morning, evening, or tailor-made safari based on your wildlife interests."
         },
         {
             number: "02",

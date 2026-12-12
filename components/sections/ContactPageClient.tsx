@@ -167,8 +167,8 @@ Please contact me at your earliest convenience.`;
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Full Name */}
                 <div className="space-y-1">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Full Name *</label>
-                    <input
+                    <label htmlFor="contact-name" className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Full Name *</label>
+                    <input id="contact-name"
                         type="text"
                         placeholder="John Smith"
                         value={formData.name}
@@ -180,8 +180,8 @@ Please contact me at your earliest convenience.`;
 
                 {/* WhatsApp Number */}
                 <div className="space-y-1">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">WhatsApp Number *</label>
-                    <input
+                    <label htmlFor="contact-whatsapp" className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">WhatsApp Number *</label>
+                    <input id="contact-whatsapp"
                         type="tel"
                         placeholder="+1 234 567 890"
                         value={formData.whatsapp}
@@ -195,8 +195,8 @@ Please contact me at your earliest convenience.`;
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Email */}
                 <div className="space-y-1">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Email (Optional)</label>
-                    <input
+                    <label htmlFor="contact-email" className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Email (Optional)</label>
+                    <input id="contact-email"
                         type="email"
                         placeholder="you@example.com"
                         value={formData.email}
@@ -208,8 +208,8 @@ Please contact me at your earliest convenience.`;
 
                 {/* Safari Date */}
                 <div className="space-y-1">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Safari Date (Optional)</label>
-                    <input
+                    <label htmlFor="contact-date" className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Safari Date (Optional)</label>
+                    <input id="contact-date"
                         type="date"
                         min={today}
                         value={formData.date}
@@ -222,8 +222,8 @@ Please contact me at your earliest convenience.`;
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Safari Package */}
                 <div className="space-y-1">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Safari Package</label>
-                    <select
+                    <label htmlFor="contact-package" className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Safari Package</label>
+                    <select id="contact-package"
                         value={formData.safariPackage}
                         onChange={(e) => setFormData({ ...formData, safariPackage: e.target.value })}
                         className="w-full border border-warm-sand/60 rounded-xl px-4 py-3 outline-none focus:border-sunset-gold transition-all font-medium text-deep-charcoal appearance-none bg-white"
@@ -237,8 +237,8 @@ Please contact me at your earliest convenience.`;
 
                 {/* Pickup Location */}
                 <div className="space-y-1">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Pickup Location</label>
-                    <input
+                    <label htmlFor="contact-pickup" className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Pickup Location</label>
+                    <input id="contact-pickup"
                         type="text"
                         placeholder="e.g. Tissamaharama Hotel"
                         value={formData.pickupLocation}
@@ -250,8 +250,8 @@ Please contact me at your earliest convenience.`;
 
             {/* Message */}
             <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Your Message *</label>
-                <textarea
+                <label htmlFor="contact-message" className="text-[10px] font-black uppercase tracking-widest text-safari-brown/60">Your Message *</label>
+                <textarea id="contact-message"
                     rows={4}
                     placeholder="Tell us your safari date, number of travelers, pickup location, or any questions..."
                     value={formData.message}
