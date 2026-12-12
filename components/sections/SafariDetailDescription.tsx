@@ -52,7 +52,18 @@ const tailorMadeTimelineSteps = [
 ];
 
 export default function SafariDetailDescription({ safari }: { safari: SafariPackage }) {
-  const timelineSteps = safari.slug === 'tailor-made' ? tailorMadeTimelineSteps : defaultTimelineSteps;
+  // The evening safari starts at 2:30 PM, hours after the park opens, so the
+  // "well before the park opens" pickup line only fits the morning safari.
+  const timelineSteps =
+    safari.slug === 'tailor-made'
+      ? tailorMadeTimelineSteps
+      : safari.slug === 'evening'
+        ? defaultTimelineSteps.map((step) =>
+            step.step === "01"
+              ? { ...step, desc: "Our driver meets you at your accommodation in good time for the afternoon safari." }
+              : step
+          )
+        : defaultTimelineSteps;
   return (
     <section className="bg-white py-24 md:py-40 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
