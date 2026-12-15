@@ -67,13 +67,12 @@ function BookingFormInner({ initialPackage = "" }: BookingFormProps) {
     const newErrors: Record<string, string> = {};
     if (!formData.fullName.trim()) newErrors.fullName = "Full name is required";
     if (!formData.whatsapp.trim()) newErrors.whatsapp = "WhatsApp number is required";
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
+    // Email and pickup are optional: a visitor asking for a quote may not
+    // have booked a hotel yet, and WhatsApp (required above) is enough to reply.
+    if (formData.email.trim() && !/^\S+@\S+\.\S+$/.test(formData.email)) {
       newErrors.email = "Invalid email format";
     }
     if (!formData.date) newErrors.date = "Please select a date";
-    if (!formData.pickupLocation.trim()) newErrors.pickupLocation = "Pickup location is required";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -87,7 +86,7 @@ function BookingFormInner({ initialPackage = "" }: BookingFormProps) {
 Preferred date: ${formData.date}
 Number of guests: ${formData.adults} Adults, ${formData.children} Children
 Preferred schedule: ${formData.preferredTime}
-Pickup location: ${formData.pickupLocation}
+Pickup location: ${formData.pickupLocation || 'Not decided yet'}
 Safari preferences: ${formData.specialRequests || 'None specified'}
 
 Please help me plan the safari and confirm the inclusions and park entrance arrangements.`;
@@ -96,7 +95,7 @@ Please help me plan the safari and confirm the inclusions and park entrance arra
 
 Preferred date: ${formData.date}
 Number of guests: ${formData.adults} Adults, ${formData.children} Children
-Pickup location: ${formData.pickupLocation}
+Pickup location: ${formData.pickupLocation || 'Not decided yet'}
 
 Please send me the final price and confirm what is included, including park entrance tickets and pickup arrangements.`;
     }
@@ -219,7 +218,7 @@ Please send me the final price and confirm what is included, including park entr
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Email */}
           <div className="space-y-2">
-            <label htmlFor="booking-email" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Email Address *</label>
+            <label htmlFor="booking-email" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Email Address (Optional)</label>
             <input id="booking-email"
               type="email"
               placeholder="john@example.com"
@@ -321,10 +320,10 @@ Please send me the final price and confirm what is included, including park entr
 
         {/* Pickup Location */}
         <div className="space-y-2">
-          <label htmlFor="booking-pickup" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Pickup Location *</label>
+          <label htmlFor="booking-pickup" className="text-[10px] font-black uppercase tracking-[0.2em] text-safari-brown/60 ml-2">Pickup Location (Optional — if you know it)</label>
           <input id="booking-pickup"
             type="text"
-            placeholder="e.g. Tissamaharama, Yala, Ella, or Hotel Name"
+            placeholder="e.g. Tissamaharama, Kirinda, Kataragama, or Hotel Name"
             value={formData.pickupLocation}
             onChange={e => setFormData({ ...formData, pickupLocation: e.target.value })}
             className={`w-full bg-warm-sand/5 border ${errors.pickupLocation ? 'border-red-400' : 'border-warm-sand/50'} rounded-2xl px-6 py-4 outline-none focus:border-sunset-gold transition-all font-medium text-lg`}
@@ -430,6 +429,14 @@ export default function BookingForm({ initialPackage = "" }: BookingFormProps) {
                 <p className="text-sm text-warm-sand/60 font-medium italic leading-relaxed">
                   &quot;Submit your request and our team will confirm availability, pickup time, and final price by WhatsApp.&quot;
                 </p>
+                <a
+                  href={siteConfig.social.tripadvisor}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block mt-4 text-sm font-bold text-sunset-gold hover:text-soft-beige transition-colors underline underline-offset-4"
+                >
+                  Read our reviews on TripAdvisor ↗
+                </a>
               </div>
 
               <div className="space-y-6 pt-6 border-t border-white/10">
