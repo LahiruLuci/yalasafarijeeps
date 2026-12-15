@@ -18,7 +18,7 @@ const packages = [
     title: "Evening Safari",
     time: "2:30 PM – 6:00 PM",
     description:
-      "Journey begins at 2:30pm from the hotel you abode. While the warmth of the sun teases, watch the leopards awaken for their evening prowl.",
+      "Journey begins at 2:30pm from your hotel. While the warmth of the sun teases, watch the leopards awaken for their evening prowl.",
     image: "/images/new-images/evening-safari.webp",
     href: "/safari/evening",
   },

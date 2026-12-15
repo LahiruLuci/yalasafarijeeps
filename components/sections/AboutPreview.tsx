@@ -21,7 +21,7 @@ export default function AboutPreview() {
             </h2>
 
             <p className="text-lg text-safari-brown/80 font-medium leading-relaxed mb-6">
-              At **Yala Safari Jeeps**, we are more than just a tour operator; we are your dedicated companions in exploring the untamed beauty of Sri Lanka. Nestled on the edge of the world-renowned Yala National Park, we specialize in providing unforgettable wildlife encounters.
+              At <strong>Yala Safari Jeeps</strong>, we are more than just a tour operator; we are your dedicated companions in exploring the untamed beauty of Sri Lanka. Nestled on the edge of the world-renowned Yala National Park, we specialize in providing unforgettable wildlife encounters.
             </p>
 
             <p className="text-lg text-safari-brown/80 font-medium leading-relaxed mb-10">
