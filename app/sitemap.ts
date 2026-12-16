@@ -57,6 +57,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
 
     {
+      url: `${baseUrl}/yala-safari-from-mirissa`,
+      lastModified: new Date('2026-12-16'),
+    },
+
+    {
       url: `${baseUrl}/stay`,
       lastModified: new Date('2026-09-09'),
     },
