@@ -65,6 +65,7 @@ export default function Footer() {
                 { name: 'Safari Packages', href: '/safari' },
                 { name: 'Yala Safari from Mirissa', href: '/yala-safari-from-mirissa' },
                 { name: 'Yala Safari from Galle', href: '/yala-safari-from-galle' },
+                { name: 'Yala vs Udawalawe', href: '/yala-vs-udawalawe' },
                 { name: 'Places to Stay', href: '/stay' },
                 { name: 'Contact Us', href: '/contact' },
                 { name: 'Blog', href: '/blog' }

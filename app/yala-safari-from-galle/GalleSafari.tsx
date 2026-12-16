@@ -412,7 +412,8 @@ export default function GalleSafari() {
             <Link href="/yala-safari-from-mirissa">
               See the Yala Safari from Mirissa day plan
             </Link>
-            .
+            . Still choosing a park?{" "}
+            <Link href="/yala-vs-udawalawe">Compare Yala vs Udawalawe</Link>.
           </p>
 
           <div className={styles.finalCta}>
