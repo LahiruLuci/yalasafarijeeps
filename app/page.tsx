@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import Hero from "@/components/sections/Hero";
 import SafariPackages from "@/components/sections/SafariPackages";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
@@ -34,6 +35,27 @@ export default function Home() {
     <>
       <Hero />
       <SafariPackages />
+      {/* Mirissa guests */}
+      <section className="bg-warm-sand px-4 md:px-8 pb-16 -mt-4">
+        <div className="max-w-4xl mx-auto rounded-3xl border border-deep-charcoal/10 bg-soft-beige px-6 py-8 md:px-10 text-center shadow-sm">
+          <p className="text-sunset-gold font-extrabold text-xs tracking-[0.3em] uppercase mb-3">
+            Staying in Mirissa?
+          </p>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-deep-charcoal mb-3">
+            From whale water to leopard country
+          </h2>
+          <p className="text-deep-charcoal/75 text-base md:text-lg mb-6 max-w-2xl mx-auto">
+            We pick you up from your Mirissa hotel for a private morning or
+            evening Yala safari — about 140 km, roughly 2 hours each way.
+          </p>
+          <Link
+            href="/yala-safari-from-mirissa"
+            className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-sunset-gold px-6 py-3 font-bold text-white hover:opacity-90 transition-opacity"
+          >
+            See the Mirissa day plan →
+          </Link>
+        </div>
+      </section>
       <WhyChooseUs />
       <AboutPreview />
       <WildlifeExperiences />

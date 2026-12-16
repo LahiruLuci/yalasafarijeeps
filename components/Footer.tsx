@@ -63,6 +63,7 @@ export default function Footer() {
                 { name: 'Home', href: '/' },
                 { name: 'About Us', href: '/about' },
                 { name: 'Safari Packages', href: '/safari' },
+                { name: 'Yala Safari from Mirissa', href: '/yala-safari-from-mirissa' },
                 { name: 'Places to Stay', href: '/stay' },
                 { name: 'Contact Us', href: '/contact' },
                 { name: 'Blog', href: '/blog' }

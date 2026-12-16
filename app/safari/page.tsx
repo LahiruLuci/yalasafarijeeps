@@ -1,6 +1,7 @@
 import SafariPackagesHero from "@/components/sections/SafariPackagesHero";
 import SafariIntro from "@/components/sections/SafariIntro";
 import SafariTypesList from "@/components/sections/SafariTypesList";
+import Link from "next/link";
 
 export const metadata = {
   title: "Compare Yala Safari Packages: Morning, Evening & Tailor-Made",
@@ -31,7 +32,21 @@ export default function SafariPage() {
         {/* 3. Safari Types List */}
         <SafariTypesList />
 
-        {/* More sections to follow */}
+        {/* Mirissa guests */}
+        <section className="bg-warm-sand px-4 md:px-8 pb-16">
+          <div className="max-w-4xl mx-auto text-center">
+            <p className="text-deep-charcoal/80 text-base md:text-lg mb-4">
+              Staying in Mirissa? We pick you up from your Mirissa hotel for a
+              morning or evening Yala safari — about 2 hours each way.
+            </p>
+            <Link
+              href="/yala-safari-from-mirissa"
+              className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-sunset-gold px-6 py-3 font-bold text-white hover:opacity-90 transition-opacity"
+            >
+              Yala Safari from Mirissa →
+            </Link>
+          </div>
+        </section>
       </main>
     </div>
   );
