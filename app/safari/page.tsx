@@ -32,7 +32,7 @@ export default function SafariPage() {
         {/* 3. Safari Types List */}
         <SafariTypesList />
 
-        {/* Mirissa guests */}
+        {/* Mirissa and Galle guests */}
         <section className="bg-warm-sand px-4 md:px-8 pb-16">
           <div className="max-w-4xl mx-auto text-center">
             <p className="text-deep-charcoal/80 text-base md:text-lg mb-4">
@@ -44,6 +44,17 @@ export default function SafariPage() {
               className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-sunset-gold px-6 py-3 font-bold text-white hover:opacity-90 transition-opacity"
             >
               Yala Safari from Mirissa →
+            </Link>
+            <p className="text-deep-charcoal/80 text-base md:text-lg mt-8 mb-4">
+              Staying in Galle? We pick you up from your Galle hotel for an
+              evening Yala safari day trip, or a morning safari with a night
+              near Yala — about 3 to 3.5 hours each way.
+            </p>
+            <Link
+              href="/yala-safari-from-galle"
+              className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-sunset-gold px-6 py-3 font-bold text-white hover:opacity-90 transition-opacity"
+            >
+              Yala Safari from Galle →
             </Link>
           </div>
         </section>
