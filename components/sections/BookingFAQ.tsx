@@ -37,8 +37,25 @@ export default function BookingFAQ() {
 
     const [openIndex, setOpenIndex] = useState<number | null>(0);
 
+    const faqJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.answer,
+            },
+        })),
+    };
+
     return (
         <section className="bg-white py-24 md:py-32">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+            />
             <div className="max-w-4xl mx-auto px-4 md:px-8">
                 <div className="text-center mb-20">
                     <span className="text-sunset-gold font-black text-xs tracking-[0.5em] uppercase mb-4 block">Information</span>

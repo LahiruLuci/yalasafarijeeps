@@ -270,6 +270,25 @@ export default async function HotelDetailPage({ params }: Props) {
                             >
                                 Plan My Yala Safari
                             </Link>
+                            <p className="text-white/80 font-medium leading-relaxed mt-8">
+                                Compare our{" "}
+                                <Link href="/safari/morning" className="font-bold text-sunset-gold hover:underline">
+                                    Morning Safari
+                                </Link>
+                                ,{" "}
+                                <Link href="/safari/evening" className="font-bold text-sunset-gold hover:underline">
+                                    Evening Safari
+                                </Link>{" "}
+                                and{" "}
+                                <Link href="/safari/tailor-made" className="font-bold text-sunset-gold hover:underline">
+                                    Tailor-Made Safari
+                                </Link>{" "}
+                                packages, or{" "}
+                                <Link href="/safari" className="font-bold text-sunset-gold hover:underline">
+                                    compare all Yala safari packages
+                                </Link>
+                                .
+                            </p>
                         </div>
                     </div>
 

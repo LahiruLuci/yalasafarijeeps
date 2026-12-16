@@ -6,10 +6,18 @@ import FinalBookingCTA from "@/components/sections/FinalBookingCTA";
 import Testimonials from "@/components/sections/Testimonials";
 
 export const metadata = {
-  title: "Book Your Yala Safari Jeep",
-  description: "Send your Yala safari booking request with package, date, pickup location, and traveler details. No payment required — we confirm availability by WhatsApp.",
+  title: "Book a Yala Safari: Morning, Evening or Tailor-Made",
+  description: "Book your Yala safari online: choose morning, evening or tailor-made, send your date and pickup hotel, and we confirm availability by WhatsApp. No payment needed to enquire.",
   alternates: {
     canonical: "https://www.yalasafari.online/booking",
+  },
+  openGraph: {
+    title: "Book a Yala Safari: Morning, Evening or Tailor-Made | Yala Safari Jeeps",
+    description: "Book your Yala safari online: choose morning, evening or tailor-made, send your date and pickup hotel, and we confirm availability by WhatsApp. No payment needed to enquire.",
+    url: "https://www.yalasafari.online/booking",
+    siteName: "Yala Safari Jeeps",
+    locale: "en_US",
+    type: "website",
   },
 };
 

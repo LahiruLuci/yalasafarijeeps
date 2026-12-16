@@ -127,6 +127,57 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const isBestTime = slug === "best-time-to-visit-yala-national-park";
   const isCost = slug === "yala-safari-cost";
 
+  // FAQPage schema mirrors the visible FAQ sections on these three guides verbatim.
+  const faqBySlug: Record<string, { question: string; answer: string }[]> = {
+    "morning-vs-evening-yala-safari": [
+      { question: "Which is better, morning or evening safari in Yala?", answer: "Neither is objectively better. The right choice depends on your schedule, interests and the kind of experience you want. Both offer different conditions and possible wildlife encounters." },
+      { question: "What time does the morning Yala safari start?", answer: "The Morning Safari runs from 5:30 AM to 10:30 AM. Exact pickup time depends on your accommodation location." },
+      { question: "What time does the evening Yala safari start?", answer: "The Evening Safari runs from 2:30 PM to 6:00 PM." },
+      { question: "Is morning better for seeing leopards?", answer: "Leopards are wild animals and their movement cannot be predicted. Sighting possibilities exist during both morning and evening safaris, but neither can guarantee a leopard encounter." },
+      { question: "Can you see elephants during an evening safari?", answer: "Yes. Elephants and other wildlife may be encountered during either safari period depending on natural movement and park conditions." },
+      { question: "Which safari is better for photography?", answer: "Both offer different light conditions. Morning safaris provide softer early light. Evening safaris cover the afternoon and golden-hour period. Success also depends on wildlife location, vehicle position, vegetation and weather." },
+      { question: "Which safari is better with children?", answer: "It depends on the children. Families comfortable with early starts may prefer the morning safari. Families who find very early starts difficult may prefer the evening option. Consider sleep schedules, heat, duration and travel plans." },
+      { question: "How long are morning and evening safaris?", answer: "The Morning Safari runs from 5:30 AM to 10:30 AM. The Evening Safari runs from 2:30 PM to 6:00 PM. Pickup and travel time should be considered separately." },
+      { question: "Can I book both a morning and evening safari?", answer: "Yes, if your schedule and budget allow. Separate booking and entry arrangements may apply. Doing both does not guarantee additional wildlife sightings." },
+    ],
+    "best-time-to-visit-yala-national-park": [
+      { question: "What is the best month to visit Yala National Park?", answer: "There is no single best month for every traveller. Drier months can offer easier safari planning, while greener months can offer different landscapes and photography conditions. The right month depends on your priorities, schedule and tolerance for different weather." },
+      { question: "Can you visit Yala all year?", answer: "Yala can offer safari experiences throughout much of the year, but access and conditions can change. Always confirm current park access and operational information before travelling." },
+      { question: "Is Yala good in January?", answer: "January can offer rewarding safari conditions, though weather may vary. It is a popular travel month, so visitor numbers can be higher. Safari quality depends on current conditions rather than the calendar month alone." },
+      { question: "Is Yala good in August?", answer: "August can be busy and may offer dry conditions. High visitor numbers have been recorded in some years. It can be a good time to visit, but early booking and crowd levels should be considered." },
+      { question: "Does Yala close in September?", answer: "Closure and access arrangements can change by year and park-management needs. Visitors should check current official information rather than relying on old fixed closure schedules. Always confirm access before travelling." },
+      { question: "What is the rainy season in Yala?", answer: "Yala's rainfall patterns are influenced by monsoon periods, but the timing and intensity vary year to year. Wetter months can include periods with rain and greener landscapes. Safari conditions remain possible, but travel plans should allow flexibility." },
+      { question: "What is the best time to see leopards?", answer: "There is no guaranteed leopard season. Leopards are wild animals and their movement depends on natural conditions. Sighting possibilities exist throughout the year, but no month can promise a leopard encounter." },
+      { question: "When is Yala least crowded?", answer: "Shoulder periods may see fewer visitors, but crowd levels change year to year. Quieter periods do not automatically guarantee better wildlife sightings. Check current booking patterns when planning." },
+      { question: "Is morning or evening better in the dry season?", answer: "Both can work well in the dry season. Morning safaris offer cooler early conditions. Evening safaris offer afternoon and golden-hour light. The best choice depends on your schedule and interests. Compare morning and evening safaris." },
+      { question: "Should I book Yala safari in advance?", answer: "Booking in advance is useful during peak periods. During quieter months, last-minute arrangements may be possible, but confirm availability before travelling. Use the booking page or contact page." },
+    ],
+    "yala-safari-cost": [
+      { question: "How much does a Yala safari cost?", answer: "There is no single fixed price. The total depends on the safari jeep or service charge, park entrance fees, group size, safari duration, pickup arrangements and any optional arrangements. Request a current quotation for accurate pricing." },
+      { question: "Is the Yala safari price per person or per jeep?", answer: "The safari jeep or service charge is usually per vehicle, while government park entrance fees are typically calculated per visitor. Always ask for a clear quotation breakdown so you understand both parts." },
+      { question: "Are Yala National Park entrance tickets included?", answer: "Park entrance tickets may be separate from the safari jeep or service charge unless explicitly included in a confirmed quotation. Always confirm what is included before booking." },
+      { question: "How much is the Yala National Park entrance fee?", answer: "Official park fees are set by the Department of Wildlife Conservation and can change. Confirm the current official charges when planning your visit. The safari team can assist with understanding the entry process." },
+      { question: "Do children pay for Yala National Park?", answer: "Official child entrance categories and fees should be confirmed using the current Department of Wildlife Conservation fee schedule. For company or service pricing, ask the team directly about child arrangements when requesting a quotation." },
+      { question: "Does hotel pickup cost extra?", answer: "Pickup availability depends on your accommodation location and the safari package. Nearby pickup may be included depending on the service arrangement. Distant transfers may require separate arrangements. Confirm pickup details before booking." },
+      { question: "Is a private Yala safari more expensive?", answer: "Private safaris involve your own vehicle and group arrangement, which can differ from shared options. Whether it is more expensive depends on the quotation, group size and what is included. Compare the total value rather than only the lowest price." },
+      { question: "Is morning safari more expensive than evening safari?", answer: "Pricing depends on the operator and quotation. The Morning Safari has a longer current duration, which can affect the total service charge. Compare the included duration, inclusions and total cost rather than assuming one is automatically cheaper." },
+      { question: "Can I pay for a Yala safari in LKR?", answer: "Quotations may be presented in LKR or another agreed currency. Confirm the accepted payment currency with the safari team before booking. Exchange rates can change, so agree on the currency in advance." },
+      { question: "How can I get an exact Yala safari quotation?", answer: "Use the booking page or contact page to share your travel date, group size, safari preference and pickup location. The team can then provide a current quotation based on your requirements." },
+    ],
+  };
+  const pageFaqs = faqBySlug[slug];
+  const faqJsonLd = pageFaqs
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: pageFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      }
+    : null;
+
   return (
     <main className="min-h-screen bg-white">
       <BreadcrumbSchema />
@@ -135,6 +186,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
+
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       {/* Article Header / Hero */}
       <section className="pt-24 md:pt-32 pb-10 md:pb-16">
