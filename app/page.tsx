@@ -35,7 +35,7 @@ export default function Home() {
     <>
       <Hero />
       <SafariPackages />
-      {/* Mirissa guests */}
+      {/* Mirissa and Galle guests */}
       <section className="bg-warm-sand px-4 md:px-8 pb-16 -mt-4">
         <div className="max-w-4xl mx-auto rounded-3xl border border-deep-charcoal/10 bg-soft-beige px-6 py-8 md:px-10 text-center shadow-sm">
           <p className="text-sunset-gold font-extrabold text-xs tracking-[0.3em] uppercase mb-3">
@@ -53,6 +53,25 @@ export default function Home() {
             className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-sunset-gold px-6 py-3 font-bold text-white hover:opacity-90 transition-opacity"
           >
             See the Mirissa day plan →
+          </Link>
+        </div>
+        <div className="max-w-4xl mx-auto rounded-3xl border border-deep-charcoal/10 bg-soft-beige px-6 py-8 md:px-10 text-center shadow-sm mt-6">
+          <p className="text-sunset-gold font-extrabold text-xs tracking-[0.3em] uppercase mb-3">
+            Staying in Galle?
+          </p>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-deep-charcoal mb-3">
+            Fort walls in the morning, leopard country by afternoon
+          </h2>
+          <p className="text-deep-charcoal/75 text-base md:text-lg mb-6 max-w-2xl mx-auto">
+            We pick you up from your Galle hotel for a private evening Yala
+            safari day trip, or a morning safari with a night near Yala —
+            about 180 km, roughly 3 to 3.5 hours each way.
+          </p>
+          <Link
+            href="/yala-safari-from-galle"
+            className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-sunset-gold px-6 py-3 font-bold text-white hover:opacity-90 transition-opacity"
+          >
+            See the Galle day plan →
           </Link>
         </div>
       </section>

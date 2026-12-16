@@ -308,6 +308,14 @@ export default function MirissaSafari() {
             ))}
           </section>
 
+          <p className={styles.note}>
+            Staying in Galle instead?{" "}
+            <a href="/yala-safari-from-galle">
+              See the Yala Safari from Galle day plan
+            </a>
+            .
+          </p>
+
           <div className={styles.finalCta}>
             <div className={styles.finalText}>
               <p className={styles.finalTitle}>
