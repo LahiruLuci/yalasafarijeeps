@@ -56,6 +56,16 @@ export default function SafariPage() {
             >
               Yala Safari from Galle →
             </Link>
+            <p className="text-deep-charcoal/80 text-base md:text-lg mt-8 mb-4">
+              Still choosing a park? Compare leopards and variety in Yala
+              with elephants and open grassland in Udawalawe.
+            </p>
+            <Link
+              href="/yala-vs-udawalawe"
+              className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-sunset-gold px-6 py-3 font-bold text-white hover:opacity-90 transition-opacity"
+            >
+              Yala vs Udawalawe →
+            </Link>
           </div>
         </section>
       </main>

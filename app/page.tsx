@@ -74,6 +74,24 @@ export default function Home() {
             See the Galle day plan →
           </Link>
         </div>
+        <div className="max-w-4xl mx-auto rounded-3xl border border-deep-charcoal/10 bg-soft-beige px-6 py-8 md:px-10 text-center shadow-sm mt-6">
+          <p className="text-sunset-gold font-extrabold text-xs tracking-[0.3em] uppercase mb-3">
+            Yala or Udawalawe?
+          </p>
+          <h2 className="text-2xl md:text-3xl font-extrabold text-deep-charcoal mb-3">
+            Leopard country or elephant plains
+          </h2>
+          <p className="text-deep-charcoal/75 text-base md:text-lg mb-6 max-w-2xl mx-auto">
+            Our honest comparison: leopards and variety in Yala, elephants
+            and open grassland in Udawalawe — and which park fits your trip.
+          </p>
+          <Link
+            href="/yala-vs-udawalawe"
+            className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-sunset-gold px-6 py-3 font-bold text-white hover:opacity-90 transition-opacity"
+          >
+            Compare Yala vs Udawalawe →
+          </Link>
+        </div>
       </section>
       <WhyChooseUs />
       <AboutPreview />

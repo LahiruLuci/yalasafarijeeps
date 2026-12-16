@@ -313,7 +313,8 @@ export default function MirissaSafari() {
             <a href="/yala-safari-from-galle">
               See the Yala Safari from Galle day plan
             </a>
-            .
+            . Still choosing a park?{" "}
+            <a href="/yala-vs-udawalawe">Compare Yala vs Udawalawe</a>.
           </p>
 
           <div className={styles.finalCta}>
