@@ -13,11 +13,19 @@ import ContactPreview from "@/components/sections/ContactPreview";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Yala Safari Jeep Tours | Private Yala National Park Safaris",
+    absolute: "Private Yala Safari Jeep Tours | Yala Safari Jeeps",
   },
-  description: "Book private Yala National Park jeep safaris with local guides, hotel pickup, and WhatsApp confirmation. Morning, evening, and tailor-made safaris available.",
+  description: "Book a private Yala safari jeep direct with Yala Safari Jeeps. Morning, evening and tailor-made safaris in Yala National Park with hotel pickup and WhatsApp confirmation.",
   alternates: {
     canonical: "https://www.yalasafari.online",
+  },
+  openGraph: {
+    title: "Private Yala Safari Jeep Tours | Yala Safari Jeeps",
+    description: "Book a private Yala safari jeep direct with Yala Safari Jeeps. Morning, evening and tailor-made safaris in Yala National Park with hotel pickup and WhatsApp confirmation.",
+    url: "https://www.yalasafari.online",
+    siteName: "Yala Safari Jeeps",
+    locale: "en_US",
+    type: "website",
   },
 };
 

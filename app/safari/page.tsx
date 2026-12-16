@@ -3,14 +3,18 @@ import SafariIntro from "@/components/sections/SafariIntro";
 import SafariTypesList from "@/components/sections/SafariTypesList";
 
 export const metadata = {
-  title: "Yala Safari Packages",
-  description: "Compare Morning, Evening and Tailor-Made Yala safari options with private jeep arrangements, local pickup support and direct booking for Yala National Park.",
+  title: "Compare Yala Safari Packages: Morning, Evening & Tailor-Made",
+  description: "Compare Yala safari packages by start time, duration and pickup: Morning Safari 5:30 AM, Evening Safari 2:30 PM, or a Tailor-Made private jeep safari in Yala National Park.",
   alternates: {
     canonical: "https://www.yalasafari.online/safari",
   },
   openGraph: {
-    title: "Yala Safari Packages | Morning, Evening & Tailor-Made",
-    description: "Compare morning, evening, and tailor-made custom Yala safari jeep packages with private 4x4 and hotel pickup.",
+    title: "Compare Yala Safari Packages: Morning, Evening & Tailor-Made | Yala Safari Jeeps",
+    description: "Compare Yala safari packages by start time, duration and pickup: Morning Safari 5:30 AM, Evening Safari 2:30 PM, or a Tailor-Made private jeep safari in Yala National Park.",
+    url: "https://www.yalasafari.online/safari",
+    siteName: "Yala Safari Jeeps",
+    locale: "en_US",
+    type: "website",
   },
 };
 
