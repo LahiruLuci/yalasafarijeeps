@@ -1,26 +1,27 @@
-import { Marcellus, Manrope } from "next/font/google";
-import OneDayHero from "./OneDayHero";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
+import KingdomHero from "./KingdomHero";
 
-/* Hero-only fonts for the "One Day in Yala" scroll hero.
+/* Hero-only fonts for the "Kingdom" magazine-cover hero (Design C).
    Loaded here (a Server Component) so no other page is affected. */
-const marcellus = Marcellus({
-  weight: "400",
+const cormorant = Cormorant_Garamond({
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-one-day-serif",
+  variable: "--font-kingdom-serif",
   display: "swap",
 });
 
-const manrope = Manrope({
-  weight: ["400", "500", "600", "700", "800"],
+const outfit = Outfit({
+  weight: ["400", "500", "600", "700"],
   subsets: ["latin"],
-  variable: "--font-one-day-sans",
+  variable: "--font-kingdom-sans",
   display: "swap",
 });
 
 export default function Hero() {
   return (
-    <div className={`${marcellus.variable} ${manrope.variable}`}>
-      <OneDayHero />
+    <div className={`${cormorant.variable} ${outfit.variable}`}>
+      <KingdomHero />
     </div>
   );
 }
