@@ -31,7 +31,7 @@ export default function KingdomHero() {
   return (
     <section className={styles.hero} aria-label="Private Yala safari jeep tours">
       <Image
-        src="/images/home-hero/desktop slider 1.webp"
+        src="/images/home-hero/kingdom-leopard.jpg"
         alt="Leopard looking directly at the camera from a tree branch in Yala National Park"
         fill
         priority
