@@ -11,7 +11,7 @@
 }
 .bg {
   object-fit: cover;
-  object-position: 60% 38%;
+  object-position: 58% 32%;
   animation: slowZoom 26s ease-in-out infinite alternate;
 }
 @keyframes slowZoom {
@@ -208,7 +208,7 @@
 
 @media (max-width: 600px) {
   .hero { min-height: 640px; }
-  .bg { object-position: 68% 30%; }
+  .bg { object-position: 62% 30%; }
   .frame { inset: 12px; }
   .corner { display: none; }
   .wordmark { top: 108px; }
